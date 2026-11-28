@@ -17,6 +17,13 @@
 当前烧录版本对应的工程。包含 `User/`、`Project/`（Keil RVMDK）、`Libraries/`（STM32 标准外设库）。
 `stm32/tests/` 为 PC 端协议/控制向量测试，`stm32/*.patch` 为历代固件补丁。
 
+`stage4_zero_target_pwm/firmware/MiniBalance.hex` 为该工程 2026-11-21 15:01 构建的可烧录固件
+（与源码同批），SHA-256：
+
+```
+11c2b3bf55cbb84e65788137f5d937177ca17df490a87f6e1fa0398413d6d714
+```
+
 串口协议（11 字节帧）：`0x55 <id> 0x06 <6 字节负载> <校验和> 0xBB`，校验 = 负载 6 字节求和低 8 位。
 
 | id | 方向 | 含义 |

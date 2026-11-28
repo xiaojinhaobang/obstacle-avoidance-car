@@ -1,0 +1,125 @@
+status: NOMINAL_PACKAGE_ORIENTATION_CONFIRMED_TRANSLATION_UNMEASURED
+board_usb_c_direction: robot_left
+mounting_evidence: user confirmation 2026-11-16
+imu_frame: icm40607_link
+level_acceleration_m_s2:
+- 0.1329537728428112
+- 0.011895427596641897
+- 10.076187857571542
+level_z_tilt_deg: 0.7589846131851169
+firmware_axis_mapping: sensor XYZ preserved, endian conversion only; no board-to-body
+  rotation
+x_y_body_mapping: unknown; do not infer from PCB CAD world axes
+historical_yaw_evidence:
+  path: .connection/logs/2026-11-15-imu-manual-yaw.log
+  angle_z_deg: 92.70758744875747
+  scope: historical manual approximate left turn only; no independent precision reference/current
+    full-axis validation
+tf_added: false
+imu_extrinsics_verified: false
+next_pose: no further tilt test; await operator ready for level left/right manual
+  yaw and independent angle reference
+nose_up:
+  accel_mean_m_s2:
+  - -0.33168713915916176
+  - 1.8413361236385803
+  - 9.903010521603212
+  delta_from_level_m_s2:
+  - -0.464640912001973
+  - 1.8294406960419385
+  - -0.17317733596832952
+  gravity_vector_change_deg: 10.792415697388154
+  accel_std_m_s2:
+  - 0.019735715407984283
+  - 0.030618779222738646
+  - 0.007035366749890771
+  evidence: .connection/logs/2026-11-16-axis-nose-up.json
+  interpretation: Body forward direction predominantly sensor +Y; sensor X contribution
+    nonzero, full rotation not yet determined
+  status: single tilt only; await independent left-up pose
+left_up:
+  accel_mean_m_s2:
+  - -1.38967380275765
+  - 0.33397413421692757
+  - 9.983315857998305
+  delta_from_level_m_s2:
+  - -1.5226275756004612
+  - 0.32207870662028565
+  - -0.09287199957323722
+  accel_std_m_s2:
+  - 0.06687356767256238
+  - 0.02400136711235267
+  - 0.028950454357204548
+  gyro_mean_deg_s:
+  - 0.04702183647702851
+  - 0.11040176383800938
+  - -0.019320422430853183
+  evidence: .connection/logs/2026-11-16-axis-left-up.json
+qualitative_mapping_hypothesis:
+  robot_forward: sensor +Y
+  robot_left: sensor -X
+  robot_up: sensor +Z
+  sensor_to_body_yaw_hypothesis_deg: -90
+  verified_for_tf: false
+precision_check:
+  horizontal_gravity_change_separation_deg: 63.805732176964845
+  expected_for_pure_orthogonal_tilts_deg: 90
+  assumption: operator tilts only pitch, then only roll; not independently controlled
+    in these hand-held samples
+  interpretation: Cannot distinguish mixed-axis handling from mounting misalignment
+    using these samples; do not fit or publish a precise rotation
+  verdict: UNVERIFIED
+scope_update:
+  confirmed_by_user: '2026-11-16: 按这个方案'
+  phase: stage0
+  planned_local_ekf_inputs:
+  - encoder-derived wheel velocity
+  - IMU angular_velocity.z after validation
+  imu_linear_acceleration_fused: false
+  imu_absolute_orientation_fused: false
+  full_xy_acceleration_axis_validation: deferred; not accepted as measured
+  next_required_checks:
+  - manual left/right yaw-rate sign
+  - integrated yaw versus independent right-angle reference
+  - IMU-to-body yaw-axis transform and unique TF ownership before EKF
+  ekf_activation_authorized: false
+  motor_motion_authorized: false
+  scope: Changes planned fusion selection only; no active ROS node, firmware, TF or
+    original bias modified
+nominal_orientation_confirmation:
+  status: USER_CONFIRMED_NOMINAL_ORIENTATION_NOT_FULL_EXTRINSIC_CALIBRATION
+  view: top view, vehicle front up, package marked face up, pin1 dot upper-left
+  sensor_axes_in_body:
+    positive_x: vehicle right
+    positive_y: vehicle forward
+    positive_z: vehicle up
+  sensor_to_base_rotation_matrix:
+  - - 0
+    - 1
+    - 0
+  - - -1
+    - 0
+    - 0
+  - - 0
+    - 0
+    - 1
+  base_link_to_sensor_nominal_rpy_rad:
+  - 0.0
+  - 0.0
+  - -1.5707963267948966
+  rotation_meaning: R_base_sensor maps sensor vector into REP103 body coordinates;
+    base_link parent, sensor child
+  precision_scope: nominal mounting orientation from package pin1 and operator confirmation;
+    small installation roll/pitch not calibrated
+  translation_m: null
+  full_physical_tf_published: false
+  imu_full_extrinsics_verified: false
+  source:
+    operator_confirmation: 2026-11-16 user confirmed top view/front up/marking face
+      up/pin1 upper-left
+    datasheet: ICM-40607 DS-000345 Rev1.0 page49 Figure17, TDK-marked copy
+    url: https://memsensor.ltd/uploads/ueditor/20210531/1-210531143052G9.pdf
+    local_path: tmp/pdfs/imu-pins/icm40607-axes-reference.pdf
+    sha256: 8af5be5fdd91897ef6201fb65dd8658d81c27261a22e3b10007fea583a610cff
+  motion_verification_scope: historical left positive, clean right negative; no repeat
+    tilt requested

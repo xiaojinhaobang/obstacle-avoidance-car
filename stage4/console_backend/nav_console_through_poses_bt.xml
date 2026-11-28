@@ -1,0 +1,15 @@
+<!--
+  Minimal navigate-through-poses tree (no spin/backup recovery).
+  Kept so bt_navigator can load both default trees with only the `wait`
+  behavior plugin available.
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <PipelineSequence name="NavigateThroughPosesWithReplanning">
+      <RateController hz="0.5">
+        <ComputePathThroughPoses goals="{goals}" path="{path}" planner_id="GridBased"/>
+      </RateController>
+      <FollowPath path="{path}" controller_id="FollowPath"/>
+    </PipelineSequence>
+  </BehaviorTree>
+</root>

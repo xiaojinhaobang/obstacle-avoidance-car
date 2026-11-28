@@ -1,0 +1,12 @@
+amcl:
+  ros__parameters:
+    use_sim_time: false
+    global_frame_id: map
+    odom_frame_id: odom
+    base_frame_id: base_link
+    scan_topic: /scan
+    robot_model_type: nav2_amcl::DifferentialMotionModel
+    laser_model_type: likelihood_field
+    transform_tolerance: 0.2
+    set_initial_pose: false
+    tf_broadcast: true

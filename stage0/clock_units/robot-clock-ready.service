@@ -1,0 +1,16 @@
+[Unit]
+Description=Wait for selected ntpd peer and stable clock
+Wants=network-online.target ntp.service
+After=network-online.target ntp.service robot-clock-restore.service
+Before=time-sync.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/lib/robot-clock/robot_clock.py wait --timeout 90 --save
+TimeoutStartSec=100
+RemainAfterExit=yes
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target

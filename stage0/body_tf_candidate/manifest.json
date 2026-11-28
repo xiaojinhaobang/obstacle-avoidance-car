@@ -1,0 +1,16 @@
+{
+  "facts_sha256": "83eef9bca8b84ef3241f327e04142b12bfdbb739a1549ad2c455db4cc6e3e994",
+  "input_topic": "/imu/data_raw",
+  "output_topic": "/imu/data",
+  "output_topic_status": "new candidate interface, not claimed preexisting",
+  "output_frame": "base_link",
+  "source_frame": "icm40607_link",
+  "measurement": "derived body-origin z angular velocity; unmeasured xy axes have unknown variance",
+  "physical_imu_translation_known": false,
+  "physical_imu_tf_added": false,
+  "unknown_old_imu_link_removed": true,
+  "wheel_joint_angles": "not synthesized; require real joint states later",
+  "laser_geometry": "existing URDF values retained, not newly calibrated",
+  "model_source_sha256": "1948b4d736d9e415de1260fb5372b4db382f58a3b41810778429dbf0539f7fcf",
+  "original_files_overwritten": false
+}

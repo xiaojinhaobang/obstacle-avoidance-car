@@ -1,0 +1,7 @@
+[Unit]
+Description=Persist UTC only when ntpd is synchronized
+After=ntp.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/lib/robot-clock/robot_clock.py save

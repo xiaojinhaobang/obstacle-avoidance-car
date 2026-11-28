@@ -1,0 +1,6 @@
+# 2026-11-15, 30s stationary capture, rad/s; sensor axes, not base axes.
+/**:
+  ros__parameters:
+    imu_gyro_bias_x: 0.006691033825095071
+    imu_gyro_bias_y: -0.013402887740289334
+    imu_gyro_bias_z: 0.004186739074685753

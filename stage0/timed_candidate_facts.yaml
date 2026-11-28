@@ -1,0 +1,1198 @@
+schema_version: 3
+snapshot_status: STAGE0_WARM_BIAS_PASS_EXTRINSICS_GROUND_PENDING
+usable_for_stage_configuration: false
+captured_at: '2026-11-15T21:29:50.833414+08:00'
+connection:
+  ssh_alias: rdkx5
+  host: 192.168.137.104
+  user: sunrise
+  port: 22
+  status: connected
+robot_hardware:
+  hostname: ubuntu
+  model: D-Robotics RDK X5 V1.0
+  architecture: aarch64
+  os_release: 'PRETTY_NAME="Ubuntu 22.04.5 LTS"
+
+    NAME="Ubuntu"
+
+    VERSION_ID="22.04"
+
+    VERSION="22.04.5 LTS (Jammy Jellyfish)"
+
+    VERSION_CODENAME=jammy
+
+    ID=ubuntu
+
+    ID_LIKE=debian
+
+    HOME_URL="https://www.ubuntu.com/"
+
+    SUPPORT_URL="https://help.ubuntu.com/"
+
+    BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+
+    PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+
+    UBUNTU_CODENAME=jammy
+
+    '
+ros:
+  distro: humble
+  cli_package_version: 0.18.18
+  ros2_version_command:
+    command:
+    - ros2
+    - --version
+    exit_code: 2
+    stdout: ''
+    stderr: "usage: ros2 [-h] [--use-python-default-buffering]\n            Call `ros2\
+      \ <command> -h` for more detailed usage. ...\nros2: error: unrecognized arguments:\
+      \ --version\n"
+  environment_selection: Only /opt/ros/humble found; ROS setup sourced explicitly.
+    Original SSH shell ROS_DISTRO was empty.
+  overlay_selected:
+    originbot_base: /root/imu_integration_ws/install/originbot_base/share/originbot_base
+    originbot_navigation: /root/originbot-main/install/originbot_navigation/share/originbot_navigation
+    bluesea2: /root/bluesea2/install/bluesea2/share/bluesea2
+    robot_localization:
+      error: '"package ''robot_localization'' not found, searching: [''/root/imu_integration_ws/install/originbot_base'',
+        ''/root/bluesea2/install/bluesea2'', ''/root/bluesea2/install/base'', ''/root/cartographer_ros2_ws/install/cartographer_ros'',
+        ''/root/cartographer_ros2_ws/install/cartographer_ros_msgs'', ''/root/originbot-main/install/vp100_ros2'',
+        ''/root/originbot-main/install/originbot_base'', ''/root/originbot-main/install/serial'',
+        ''/root/originbot-main/install/originbot_yolo_detection'', ''/root/originbot-main/install/originbot_teleop'',
+        ''/root/originbot-main/install/originbot_simple_nav'', ''/root/originbot-main/install/originbot_send_goal'',
+        ''/root/originbot-main/install/originbot_qrcode_detect'', ''/root/originbot-main/install/originbot_navigation'',
+        ''/root/originbot-main/install/originbot_linefollower'', ''/root/originbot-main/install/originbot_demo'',
+        ''/root/originbot-main/install/originbot_msgs'', ''/root/originbot-main/install/originbot_bringup'',
+        ''/root/originbot-main/install/originbot_bottle_nav'', ''/opt/tros/humble'',
+        ''/opt/ros/humble'']"'
+    nav2_bringup: /opt/ros/humble/share/nav2_bringup
+    nav2_regulated_pure_pursuit_controller: /opt/ros/humble/share/nav2_regulated_pure_pursuit_controller
+    tf2_tools: /opt/ros/humble/share/tf2_tools
+    slam_toolbox: /opt/ros/humble/share/slam_toolbox
+runtime:
+  probe_modes:
+  - existing calibrated sensor driver + UDP lidar
+  - separate unchanged URDF RSP/JSP run
+  probe_nodes_stopped: true
+  command_publishers_during_sensor_probe: 0
+  topics_measured:
+  - - /cmd_vel_imu_commissioning
+    - - geometry_msgs/msg/Twist
+  - - /imu/data_raw
+    - - sensor_msgs/msg/Imu
+  - - /joint_states
+    - - sensor_msgs/msg/JointState
+  - - /odom
+    - - nav_msgs/msg/Odometry
+  - - /originbot_status
+    - - originbot_msgs/msg/OriginbotStatus
+  - - /parameter_events
+    - - rcl_interfaces/msg/ParameterEvent
+  - - /robot_description
+    - - std_msgs/msg/String
+  - - /rosout
+    - - rcl_interfaces/msg/Log
+  - - /scan
+    - - sensor_msgs/msg/LaserScan
+  - - /tf
+    - - tf2_msgs/msg/TFMessage
+  - - /tf_static
+    - - tf2_msgs/msg/TFMessage
+  nodes_measured:
+  - - _ros2cli_daemon_0_795851cd1c5e4247be2d08b9cea8a3fd
+    - /
+  - - robot_facts_live_probe
+    - /
+  - - joint_state_publisher
+    - /
+  - - bluesea_node
+    - /
+  - - originbot_base
+    - /
+  endpoints_measured:
+    /imu/data_raw:
+      publishers:
+      - node: originbot_base
+        namespace: /
+        gid:
+        - 1
+        - 15
+        - 245
+        - 131
+        - 247
+        - 19
+        - 247
+        - 14
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 30
+        - 3
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+      subscribers:
+      - node: robot_facts_live_probe
+        namespace: /
+    /odom:
+      publishers:
+      - node: originbot_base
+        namespace: /
+        gid:
+        - 1
+        - 15
+        - 245
+        - 131
+        - 247
+        - 19
+        - 247
+        - 14
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 18
+        - 3
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+      subscribers:
+      - node: robot_facts_live_probe
+        namespace: /
+    /scan:
+      publishers:
+      - node: bluesea_node
+        namespace: /
+        gid:
+        - 1
+        - 15
+        - 245
+        - 131
+        - 226
+        - 19
+        - 229
+        - 251
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 18
+        - 3
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+      subscribers:
+      - node: robot_facts_live_probe
+        namespace: /
+    /tf:
+      publishers:
+      - node: originbot_base
+        namespace: /
+        gid:
+        - 1
+        - 15
+        - 245
+        - 131
+        - 247
+        - 19
+        - 247
+        - 14
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 29
+        - 3
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+        - 0
+      subscribers:
+      - node: robot_facts_live_probe
+        namespace: /
+    /tf_static:
+      publishers: []
+      subscribers:
+      - node: robot_facts_live_probe
+        namespace: /
+  source_files_modified: false
+  measurement_note: Sensor metrics and TF are from separate bounded sessions. Pub_odom
+    was false in the selected existing calibrated launch.
+topics:
+  odom:
+    live_topic: /odom
+    live_type: nav_msgs/msg/Odometry
+    frequency_hz: 19.972353416914427
+    frame_id: odom
+    stamp_validation:
+      nonzero: true
+      strictly_monotonic: true
+      max_gap_sec: 0.05018329620361328
+      age_min_sec: 0.0016107559204101562
+      age_median_sec: 0.0028569698333740234
+      age_max_sec: 0.026821374893188477
+      capture_time_accuracy: not independently verified; monotonicity and receive-age
+        checks only
+    covariance_validation: &id001
+      scope: first live sample plus source
+      pose:
+      - 1.0e-09
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.001
+      - 1.0e-09
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 1000000.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 1000000.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 1000000.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 1.0e-09
+      twist:
+      - 1.0e-09
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.001
+      - 1.0e-09
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 1000000.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 1000000.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 1000000.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 1.0e-09
+      contains_forbidden_1e_9: true
+    configured_candidate: /odom
+    configured_type: nav_msgs/msg/Odometry
+    sample_count: 320
+    publisher: originbot_base
+    child_frame_id: base_footprint
+  imu:
+    live_topic: /imu/data_raw
+    live_type: sensor_msgs/msg/Imu
+    frequency_hz: 98.01271499961695
+    frame_id: icm40607_link
+    stamp_validation:
+      nonzero: true
+      strictly_monotonic: true
+      max_gap_sec: 0.020815372467041016
+      age_min_sec: 0.0010826587677001953
+      age_median_sec: 0.007874727249145508
+      age_max_sec: 0.03239917755126953
+      capture_time_accuracy: not independently verified; monotonicity and receive-age
+        checks only
+    covariance_validation:
+      orientation:
+      - -1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0025
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0025
+      angular_velocity:
+      - 0.02
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.02
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.02
+      linear_acceleration:
+      - 0.04
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.04
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.04
+      orientation_available: false
+      noise_measurement_provenance: preset covariance; not identified from this probe
+    configured_candidate: /imu/data_raw
+    configured_type: sensor_msgs/msg/Imu
+    configured_frame: icm40607_link
+    sample_count: 1569
+    publisher: originbot_base
+  scan:
+    live_topic: /scan
+    live_type: sensor_msgs/msg/LaserScan
+    frequency_hz: 15.06525648609522
+    frame_id: laser_link
+    stamp_validation:
+      nonzero: true
+      strictly_monotonic: true
+      max_gap_sec: 0.0670480728149414
+      age_min_sec: 0.06821656227111816
+      age_median_sec: 0.07347440719604492
+      age_max_sec: 0.0808100700378418
+      capture_time_accuracy: not independently verified; monotonicity and receive-age
+        checks only
+    configured_candidate: /scan
+    configured_type: sensor_msgs/msg/LaserScan
+    configured_frame: laser_link
+    sample_count: 241
+    publisher: bluesea_node
+tf:
+  live_tree:
+  - parent: base_footprint
+    child: base_link
+    gid: null
+    xyz:
+    - 0.0
+    - 0.0
+    - 0.0285
+    quaternion:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  - parent: base_link
+    child: chassis_link
+    gid: null
+    xyz:
+    - 0.0
+    - 0.0
+    - 0.0
+    quaternion:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  - parent: base_link
+    child: front_caster_link
+    gid: null
+    xyz:
+    - 0.1
+    - 0.0
+    - -0.0135
+    quaternion:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  - parent: base_link
+    child: imu_link
+    gid: null
+    xyz:
+    - 0.0
+    - 0.0
+    - 0.01
+    quaternion:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  - parent: base_link
+    child: laser_link
+    gid: null
+    xyz:
+    - 0.035
+    - 0.0
+    - 0.0865
+    quaternion:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  - parent: base_link
+    child: rear_caster_link
+    gid: null
+    xyz:
+    - -0.1
+    - 0.0
+    - -0.0135
+    quaternion:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  - parent: base_link
+    child: left_wheel_link
+    gid: null
+    xyz:
+    - 0.0
+    - 0.0585
+    - -0.0285
+    quaternion:
+    - -0.7071067823197227
+    - 0.0
+    - 0.0
+    - 0.7071067800533724
+  - parent: base_link
+    child: right_wheel_link
+    gid: null
+    xyz:
+    - 0.0
+    - -0.0585
+    - -0.0285
+    quaternion:
+    - -0.7071067823197227
+    - 0.0
+    - 0.0
+    - 0.7071067800533724
+  odom_to_base_publisher: null
+  map_to_odom_publisher: null
+  view_frames:
+    exit_code: 0
+    stdout: ''
+    stderr: '[INFO] [1794748781.647928068] [view_frames]: Listening to tf data for
+      5.0 seconds...
+
+      [INFO] [1794748786.677739441] [view_frames]: Generating graph in frames.pdf
+      file...
+
+      [INFO] [1794748786.707854494] [view_frames]: Result:tf2_msgs.srv.FrameGraph_Response(frame_yaml="left_wheel_link:
+      \n  parent: ''base_link''\n  broadcaster: ''default_authority''\n  rate: 10.193\n  most_recent_transform:
+      1794748786.658954\n  oldest_transform: 1794748781.557243\n  buffer_length: 5.102\nbase_link:
+      \n  parent: ''base_footprint''\n  broadcaster: ''default_authority''\n  rate:
+      10000.000\n  most_recent_transform: 0.000000\n  oldest_transform: 0.000000\n  buffer_length:
+      0.000\nright_wheel_link: \n  parent: ''base_link''\n  broadcaster: ''default_authority''\n  rate:
+      10.193\n  most_recent_transform: 1794748786.658954\n  oldest_transform: 1794748781.557243\n  buffer_length:
+      5.102\nchassis_link: \n  parent: ''base_link''\n  broadcaster: ''default_authority''\n  rate:
+      10000.000\n  most_recent_transform: 0.000000\n  oldest_transform: 0.000000\n  buffer_length:
+      0.000\nfront_caster_link: \n  parent: ''base_link''\n  broadcaster: ''default_authority''\n  rate:
+      10000.000\n  most_recent_transform: 0.000000\n  oldest_transform: 0.000000\n  buffer_length:
+      0.000\nimu_link: \n  parent: ''base_link''\n  broadcaster: ''default_authority''\n  rate:
+      10000.000\n  most_recent_transform: 0.000000\n  oldest_transform: 0.000000\n  buffer_length:
+      0.000\nlaser_link: \n  parent: ''base_link''\n  broadcaster: ''default_authority''\n  rate:
+      10000.000\n  most_recent_transform: 0.000000\n  oldest_transform: 0.000000\n  buffer_length:
+      0.000\nrear_caster_link: \n  parent: ''base_link''\n  broadcaster: ''default_authority''\n  rate:
+      10000.000\n  most_recent_transform: 0.000000\n  oldest_transform: 0.000000\n  buffer_length:
+      0.000\n")
+
+      '
+  configured_static_transforms:
+  - joint: base_footprint_to_base_link
+    type: fixed
+    parent: base_footprint
+    child: base_link
+    xyz:
+    - 0.0
+    - 0.0
+    - 0.0285
+    rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    publisher_live: null
+    evidence: installed_urdf_only
+  - joint: chassis_joint
+    type: fixed
+    parent: base_link
+    child: chassis_link
+    xyz:
+    - 0.0
+    - 0.0
+    - 0.0
+    rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    publisher_live: null
+    evidence: installed_urdf_only
+  - joint: left_wheel_joint
+    type: continuous
+    parent: base_link
+    child: left_wheel_link
+    xyz:
+    - 0.0
+    - 0.0585
+    - -0.0285
+    rpy:
+    - -1.57079633
+    - 0.0
+    - 0.0
+    publisher_live: null
+    evidence: installed_urdf_only
+  - joint: right_wheel_joint
+    type: continuous
+    parent: base_link
+    child: right_wheel_link
+    xyz:
+    - 0.0
+    - -0.0585
+    - -0.0285
+    rpy:
+    - -1.57079633
+    - 0.0
+    - 0.0
+    publisher_live: null
+    evidence: installed_urdf_only
+  - joint: front_caster_joint
+    type: fixed
+    parent: base_link
+    child: front_caster_link
+    xyz:
+    - 0.1
+    - 0.0
+    - -0.0135
+    rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    publisher_live: null
+    evidence: installed_urdf_only
+  - joint: rear_caster_joint
+    type: fixed
+    parent: base_link
+    child: rear_caster_link
+    xyz:
+    - -0.1
+    - 0.0
+    - -0.0135
+    rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    publisher_live: null
+    evidence: installed_urdf_only
+  - joint: laser_joint
+    type: fixed
+    parent: base_link
+    child: laser_link
+    xyz:
+    - 0.035
+    - 0.0
+    - 0.0865
+    rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    publisher_live: null
+    evidence: installed_urdf_only
+  - joint: imu_joint
+    type: fixed
+    parent: base_link
+    child: imu_link
+    xyz:
+    - 0.0
+    - 0.0
+    - 0.01
+    rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    publisher_live: null
+    evidence: installed_urdf_only
+  configured_dynamic_child: base_footprint
+  configured_dynamic_parent: odom
+  live_authority_verification: URDF static and wheel edges observed; odom and map
+    edges absent
+  odom_to_base_status: 'no transform observed: pub_odom=false; topic endpoint exists
+    but no odom edge emitted'
+  map_to_odom_status: no mapping or AMCL node started
+  publishers:
+    /tf:
+    - node: robot_state_publisher
+      gid:
+      - 1
+      - 15
+      - 245
+      - 131
+      - 158
+      - 24
+      - 96
+      - 225
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 18
+      - 3
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    /tf_static:
+    - node: robot_state_publisher
+      gid:
+      - 1
+      - 15
+      - 245
+      - 131
+      - 158
+      - 24
+      - 96
+      - 225
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 19
+      - 3
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+  edge_authority_method: Only robot_state_publisher was present in TF-only run; Humble
+    callback has no message-info attribution; view_frames reports default_authority.
+covariance:
+  live_samples: *id001
+  installed_source_contains_1e_9: true
+  source: /root/originbot-main/originbot_base/src/originbot_base.cpp
+  status: 'FAIL_REQUESTED_POLICY: live odometry has 1e-9'
+wheel_geometry_initial:
+  status: installed_urdf_initial_values_only_not_calibrated
+  urdf_track_m: 0.117
+  urdf_radius_m:
+    left_wheel_link: 0.0325
+    right_wheel_link: 0.0325
+  driver_track_constant_m: 0.11
+  source_urdf: /root/originbot-main/originbot_base/urdf/originbot.urdf
+  driver_source: /root/originbot-main/originbot_base/include/originbot_base/originbot_base.h
+  calibration_status: not_started
+mcu_protocol:
+  status: host_driver_configuration_only_not_live_stream_validated_in_this_probe
+  device_detected: /dev/ttyUSB0
+  stable_link: /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0
+  baudrate_from_driver: 115200
+  configured_frame_bytes: 11
+  configured_header: '0x55'
+  configured_tail: '0xBB'
+  wheel_payload_semantics_from_decoder: signed left/right wheel linear speed, mm/s;
+    not encoder count increments
+  mcu_reporting_rate_hz: null
+  dmesg_tty:
+    command:
+    - bash
+    - -c
+    - dmesg | grep tty | tail -n 25
+    exit_code: 0
+    stdout: '[    0.000000] Kernel command line: console=tty1 console=ttyS0,115200
+      rootfstype=ext4 rw rootwait root=/dev/mmcblk1p2 mtdparts=spi7.0:0x700000@0x0(miniboot),0x180000@0x700000(ubootenv)
+      hobotboot.reason=COLD_BOOT
+
+      [    0.001259] printk: console [tty1] enabled
+
+      [    0.317891] printk: console [ttyS0] disabled
+
+      [    0.317954] 32120000.serial: ttyS0 at MMIO 0x32120000 (irq = 31, base_baud
+      = 12656250) is a 16550A
+
+      [    2.586590] printk: console [ttyS0] enabled
+
+      [    2.591405] 34070000.serial: ttyS1 at MMIO 0x34070000 (irq = 32, base_baud
+      = 6250000) is a 16550A
+
+      [    2.600862] 34080000.serial: ttyS2 at MMIO 0x34080000 (irq = 33, base_baud
+      = 6250000) is a 16550A
+
+      [    2.610292] 34090000.serial: ttyS3 at MMIO 0x34090000 (irq = 34, base_baud
+      = 6250000) is a 16550A
+
+      [    2.619828] 341a0000.serial: ttyS5 at MMIO 0x341a0000 (irq = 35, base_baud
+      = 6250000) is a 16550A
+
+      [    7.131899] systemd[1]: Created slice Slice /system/serial-getty.
+
+      [   10.501766] usb 1-1.3: ch341-uart converter now attached to ttyUSB0
+
+      '
+    stderr: ''
+network:
+  command:
+  - ip
+  - '-4'
+  - -brief
+  - addr
+  exit_code: 0
+  stdout: "lo               UNKNOWN        127.0.0.1/8 \neth0             UP     \
+    \        192.168.127.10/24 \nwlan0            UP             192.168.137.104/24\
+    \ \n"
+  stderr: ''
+  temporary_probe_address: 192.168.158.15/24 added to eth0 for the existing lidar
+    subnet; not persisted
+conflicts:
+- id: COV_1E9
+  evidence_scope: live_message_and_installed_source
+  finding: Existing odometry assigns 1e-9 covariance, prohibited by requested architecture.
+- id: BASE_FRAME_POLICY
+  evidence_scope: URDF_and_source
+  finding: Existing odometry child is base_footprint, URDF fixed base_footprint->base_link;
+    requested exact EKF base/TF policy needs decision.
+- id: IMU_FRAME_DISCONNECTED
+  evidence_scope: live_IMU_and_live_URDF_TF
+  finding: Calibrated IMU frame icm40607_link is absent from installed URDF; imu_link
+    exists but its equivalence is unverified.
+- id: MCU_INCREMENT_POLICY
+  evidence_scope: host_decoder
+  finding: Current host decoder expects wheel speeds, not encoder count increments;
+    requested increment-only protocol differs.
+- id: GEOMETRY_INITIAL_VALUES
+  evidence_scope: URDF_and_source
+  finding: URDF wheel center spacing 0.117m differs from odometry track constant 0.11m;
+    no physical calibration performed.
+stage_gate:
+  stage_0_started: true
+  stage_0_allowed: true
+  stage_1_allowed: false
+  reason: Stage0 ongoing; software PTY integration failed. Three fixes attempted.
+    No flashing or activation; investigate host time vs MCU sampling before further
+    changes.
+evidence:
+  raw_probe: .connection/logs/2026-11-15-navigation-facts-raw.json
+  file_hashes:
+    /root/originbot-main/originbot_base/urdf/originbot.urdf: 806e39df2c48bbb47975f97e853140ba10f3686d9e79dcb206a76e477968dc15
+    /root/originbot-main/originbot_base/launch/robot.launch.py: a163978af92cf58b1de504541b231b489b7e13ef2d1ccbb767c67c0cef4bb28d
+    /root/imu_integration_ws/src/originbot_base/launch/icm40607_calibrated.launch.py: 5d7b357c407e3e1de00edf4f7942b49f131e49582d76d95ac98b93b803d9f4f0
+    /root/imu_integration_ws/src/originbot_base/launch/icm40607_bias.yaml: f8b19207346ed3c645bc7498f41f3c7ecf83370f27cd24cb72adc6750182ad00
+    /root/originbot-main/originbot_base/src/originbot_base.cpp: 99bf55e4473d38dfb11fa65279367836220d989675bde8d57114663936167369
+    /root/originbot-main/originbot_base/include/originbot_base/originbot_base.h: daaf108033e0558a72e048103ff8a080960de01e736dfd8ef4b7c248a0c9b0a6
+    /root/originbot-main/originbot_navigation/launch/slam_bringup.launch.py: 97b70d33248e7d35f5073e404914e8a893b546130c08afc594be657f449047d1
+    /root/originbot-main/originbot_navigation/config/slam_toolbox.yaml: c89a855be9d04171f3d9c24b55d682bea1edd141ce843e77330ab13d7daeda05
+    /root/originbot-main/originbot_navigation/launch/odom_ekf.launch.py: c6d8dd2b08fa761e277dffe429eab742713ae05626dc5c08d5d96f18882dacbc
+    /root/bluesea2/install/bluesea2/share/bluesea2/params/udp_lidar.yaml: c9b755203ae9524686367bff341ea9f321d45e7db3cc750c04ca8361780f64d6
+  live_sensor_probe: .connection/logs/2026-11-15-live-facts.json
+  live_tf_probe: .connection/logs/2026-11-15-live-tf.json
+  tf_report_on_robot: /tmp/robot_facts_tf_verified
+  probe_reproduction_scripts:
+  - .connection/probe_robot_facts.py
+  - .connection/probe_live_facts.py
+  - .connection/probe_tf_only.py
+nodes:
+  node_info_and_param_list: See raw live-facts CLI evidence
+  key_parameters:
+    port_name: 'String value is: serial/by-id/usb-1a86_USB_Serial-if00-port0'
+    pub_odom: 'Boolean value is: False'
+    use_imu: 'Boolean value is: True'
+    imu_raw_mode: 'Boolean value is: True'
+    correct_factor_vx: 'Double value is: 1.0'
+    correct_factor_vth: 'Double value is: 1.0'
+    imu_frame_id: 'String value is: icm40607_link'
+    imu_gyro_bias_x: 'Double value is: 0.006691033825095071'
+    imu_gyro_bias_y: 'Double value is: -0.013402887740289334'
+    imu_gyro_bias_z: 'Double value is: 0.004186739074685753'
+  mapping_node_running: false
+dependencies:
+  robot_localization:
+    installed: false
+    candidate_version: 3.5.4-1jammy.20260916.054718
+    status: download_blocked
+    attempts:
+    - stale index package 404
+    - existing ROS index refreshed; apt update tail interrupted after new index active
+    - board HTTP download slow; PC HTTPS certificate hostname mismatch
+    - PC original HTTP bounded attempt expired; stopped probe-owned downloads
+    unconfirmed_assumption: Current PC/board network can reliably fetch ROS repository
+      package binaries.
+  nav2_bringup:
+    available: true
+  nav2_regulated_pure_pursuit_controller:
+    available: true
+  slam_toolbox:
+    available: true
+  tf2_tools:
+    available: true
+stage0_candidate:
+  status: flashed_static_bias_candidate_pass_not_promoted
+  odom_frame: odom
+  base_frame: base_link
+  imu_frame: icm40607_link
+  left_radius_m: 0.0335
+  right_radius_m: 0.0335
+  track_m: 0.11
+  encoder_ticks_per_revolution_initial: 1456
+  encoder_resolution_evidence: User accepted MG513XP28 Hall manufacturer nominal
+    13 PPR * 28 reduction * quadrature x4 = 1456 on 2026-11-16.
+    Physical turn-count test waived by user; not physically calibrated.
+  uncalibrated_variance: 1000000.0
+  uncalibrated_variance_evidence: Existing explicit unobserved-axis variance, reused
+    as UNKNOWN for all raw odom axes until calibration; not a noise estimate.
+  accel_range_g: 2.0
+  gyro_range_dps: 500.0
+  scale_evidence: 'Installed calibrated launch: 2g/500dps; MCU diag registers previously
+    verified 0x68/0x48'
+  gyro_bias_rad_s: &id002
+  - 0.00876885483721585
+  - -0.01304894804848378
+  - 0.0037004587260457385
+  imu_angular_covariance:
+  - 0.02
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.02
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.02
+  imu_acceleration_covariance:
+  - 0.04
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.04
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.04
+  imu_extrinsics_verified: false
+  geometry_calibrated: false
+  slip_adaptation_allowed: false
+  software_validation: PASS_UNIT13_AND_ROS_PTY4_HARDWARE_PENDING
+  firmware_flashed: true
+  activation_allowed: false
+  startup_timebase:
+    required_valid_intervals: 3
+    policy: discard initialization counts, record excluded totals, establish new odom
+      origin after ready
+    timestamp_semantics: host receive time; hardware sample-time accuracy unverified
+    runtime_timing_gate_unchanged: true
+  flash_log: firmware_work/stage0_encoder_delta_build_logs/MiniBalance-MiniBalance-flash.log
+  hardware_validation:
+    flash: PASS_VERIFY_OK
+    encoder_capture: PASS_COMMUNICATION_AND_ZERO_COUNTS
+    phase0: FAIL_IMU_NO_DATA
+    capture_seconds: 60
+    increments: 1192
+    imu_frames: 0
+    encoder_fault: null
+    timebase_ready: true
+    dt_min_max_s:
+    - 0.03963899612426758
+    - 0.0600430965423584
+    max_xy_m: 0.0
+    max_yaw_rad: 0.0
+    diag_payload:
+    - 0
+    - 0
+    - 104
+    - 0
+    - 72
+    - 104
+    diag_interpretation: WHOAMI=0x00, status=0, configured I2C address=0x68, Car_Num=0;
+      constants 0x48/0x68 are not fresh register readback
+    cause_confirmed: MCU failed ICM identification; not ROS parser dropping published
+      IMU frames
+    underlying_cause: unresolved; prior cold-power recovery suggests reset/power-state
+      issue, not yet proven
+    next: Operator full power cycle, then repeat read-only IMU capture; no motion
+  active_hex_sha256: fc90210310286572a9bcbb7e9f23eda19bf87a89d5944c3553bfaf4220140aca
+  latest_hardware_validation:
+    date: '2026-11-16'
+    scope: read-only after operator cold power cycle; no flash or motor command
+    identity:
+      who_am_i: '0x38'
+      status: 1
+      car_num: 0
+    raw_probe_s: 5
+    raw_imu_frames: 493
+    raw_encoder_frames: 100
+    capture_s: 65
+    odom_samples: 1293
+    imu_messages: 6364
+    encoder_fault: null
+    timebase_ready: true
+    odom_frequency_hz: 19.996839821957064
+    dt_min_max_s:
+    - 0.03979015350341797
+    - 0.060224056243896484
+    imu_validation:
+      verdict: 不可接入
+      pass: false
+      mode: stationary
+      seconds: 60.0
+      metrics:
+        gyro_mean_deg_s:
+        - 0.11469892011746859
+        - 0.023696198607758116
+        - -0.027814649765377522
+        gyro_rms_deg_s:
+        - 0.13373255288157732
+        - 0.044915931608549384
+        - 0.11134626614148002
+        gravity_m_s2:
+        - 0.13329820607633072
+        - 0.012507941734180251
+        - 10.081291654876091
+        gravity_norm_m_s2: 10.08218063173954
+        gravity_sensor_z_cosine: 0.9999118269255513
+        odom_drift_m: 0.0
+        odom_yaw_drift_deg: 0.0
+      errors:
+      - GYRO_BIAS_EXCEEDS_0_02_DEG_S
+      - IMU_TO_BASE_TF_MISSING
+      - IMU_FULL_AXIS_AND_EXTRINSICS_UNVERIFIED
+      - TURN_SIGN_SCALE_TEST_PENDING
+      threshold_provenance:
+        bias_deg_s: '0.02: user acceptance'
+        rms_deg_s: '0.5: explicit provisional screening policy, not sensor specification'
+        gravity_tilt_deg: '5: provisional stationary screening policy'
+        turn_scale_range: '[0.8,1.2]: provisional screening; not precision angle acceptance'
+    phase0_pass: false
+    remaining:
+    - Corrected gyro bias exceeds user 0.02 deg/s limit
+    - Full IMU-to-base extrinsic and rotation validation missing
+    - Ground geometry/physical encoder-resolution calibration pending
+    next_plan: Warm up 120 seconds, estimate bias from 30 seconds, validate on independent
+      60 seconds; do not change active compensation before confirmation
+    limits: Host receipt timestamps remain unverified as acquisition times; power-cycle
+      recovery does not establish hot-reset root cause
+  bias_candidate:
+    status: INDEPENDENT_STATIC_BIAS_PASS_NOT_PROMOTED
+    bias_rad_s: *id002
+    bias_deg_s:
+    - 0.5024183733353448
+    - -0.7476496502635925
+    - 0.21202066726477814
+    validation_seconds: 60
+    residual_deg_s:
+    - 0.0010074260268405004
+    - -0.0013759266344315257
+    - -0.0013133291046305243
+    rms_deg_s:
+    - 0.04701717748533279
+    - 0.03425823831905329
+    - 0.1035395040027209
+    calibration_samples: 2952
+    source_facts_sha256: 49cbb9287f36c66942f4e16e8124b4fd6eae9bf935b58d7bff090eef44e9f9c4
+    candidate_facts_on_robot: /root/navigation_validation/logs/2026-11-16-warm-bias-candidate-facts.yaml
+    evidence: .connection/logs/2026-11-16-warm-bias-summary.json
+    scope: one warmed-up stationary session; not temperature compensation or cold-start
+      validation
+    applied_to_original_config: false
+  axis_review:
+    status: THREE_POSES_CAPTURED_QUALITATIVE_MAPPING_ONLY
+    board_usb_c_direction: robot_left
+    mounting_evidence: user confirmation 2026-11-16
+    imu_frame: icm40607_link
+    level_acceleration_m_s2:
+    - 0.1329537728428112
+    - 0.011895427596641897
+    - 10.076187857571542
+    level_z_tilt_deg: 0.7589846131851169
+    firmware_axis_mapping: sensor XYZ preserved, endian conversion only; no board-to-body
+      rotation
+    x_y_body_mapping: unknown; do not infer from PCB CAD world axes
+    historical_yaw_evidence:
+      path: .connection/logs/2026-11-15-imu-manual-yaw.log
+      angle_z_deg: 92.70758744875747
+      scope: historical manual approximate left turn only; no independent precision
+        reference/current full-axis validation
+    tf_added: false
+    imu_extrinsics_verified: false
+    next_pose: return level; repeat controlled, supported single-axis tilts after
+      operator confirmation
+    nose_up:
+      accel_mean_m_s2:
+      - -0.33168713915916176
+      - 1.8413361236385803
+      - 9.903010521603212
+      delta_from_level_m_s2:
+      - -0.464640912001973
+      - 1.8294406960419385
+      - -0.17317733596832952
+      gravity_vector_change_deg: 10.792415697388154
+      accel_std_m_s2:
+      - 0.019735715407984283
+      - 0.030618779222738646
+      - 0.007035366749890771
+      evidence: .connection/logs/2026-11-16-axis-nose-up.json
+      interpretation: Body forward direction predominantly sensor +Y; sensor X contribution
+        nonzero, full rotation not yet determined
+      status: single tilt only; await independent left-up pose
+    left_up:
+      accel_mean_m_s2:
+      - -1.38967380275765
+      - 0.33397413421692757
+      - 9.983315857998305
+      delta_from_level_m_s2:
+      - -1.5226275756004612
+      - 0.32207870662028565
+      - -0.09287199957323722
+      accel_std_m_s2:
+      - 0.06687356767256238
+      - 0.02400136711235267
+      - 0.028950454357204548
+      gyro_mean_deg_s:
+      - 0.04702183647702851
+      - 0.11040176383800938
+      - -0.019320422430853183
+      evidence: .connection/logs/2026-11-16-axis-left-up.json
+    qualitative_mapping_hypothesis:
+      robot_forward: sensor +Y
+      robot_left: sensor -X
+      robot_up: sensor +Z
+      sensor_to_body_yaw_hypothesis_deg: -90
+      verified_for_tf: false
+    precision_check:
+      horizontal_gravity_change_separation_deg: 63.805732176964845
+      expected_for_pure_orthogonal_tilts_deg: 90
+      assumption: operator tilts only pitch, then only roll; not independently controlled
+        in these hand-held samples
+      interpretation: Cannot distinguish mixed-axis handling from mounting misalignment
+        using these samples; do not fit or publish a precise rotation
+      verdict: UNVERIFIED
+  manual_yaw_validation:
+    status: RECEIVE_BATCHING_PROVEN_RIGHT_TURN_NOT_CAPTURED
+    angle_before_fault_deg: 89.34101347806367
+    gyro_receive_gap_s: 0.34001149200003056
+    encoder_sequence_discontinuities: 0
+    independent_reference: operator reports left90deg aligned to tile right angle;
+      no instrumented precision reference
+    evidence: .connection/logs/2026-11-16-manual-yaw-01-analysis.json
+    static_recheck_max_gap_s: 0.019986210000013216
+    right_turn_test_done: false
+    accepted_for_ekf: false
+    right_turn_evidence: .connection/logs/2026-11-16-manual-yaw-02-analysis.json
+estimation_plan:
+  confirmed_by_user: '2026-11-16: 按这个方案'
+  phase: stage0
+  planned_local_ekf_inputs:
+  - encoder-derived wheel velocity
+  - IMU angular_velocity.z after validation
+  imu_linear_acceleration_fused: false
+  imu_absolute_orientation_fused: false
+  full_xy_acceleration_axis_validation: deferred; not accepted as measured
+  next_required_checks:
+  - manual left/right yaw-rate sign
+  - integrated yaw versus independent right-angle reference
+  - IMU-to-body yaw-axis transform and unique TF ownership before EKF
+  ekf_activation_authorized: false
+  motor_motion_authorized: false
+  scope: Changes planned fusion selection only; no active ROS node, firmware, TF or
+    original bias modified
+imu_timing_candidate:
+  status: SOFTWARE_PASS_NOT_FLASHED_HARDWARE_PENDING
+  firmware_directory: firmware_work/stage0_imu_timed
+  hex_sha256: e43f11c13fa0298df4be1288b3a97ce006c716547e2c802b656e972c4719e41a
+  flashed: false
+  build:
+    target: MiniBalance
+    errors: 0
+    warnings: 69
+    log: firmware_work/stage0_imu_timed_build_logs/MiniBalance-MiniBalance-rebuild.log
+  tests:
+    original_protocol_tests: 13
+    timed_protocol_tests: 14
+    mcu_logic_tests: 8
+    ros_pty_cases: 6
+    evidence: .connection/logs/2026-11-16-timed-pty.json
+  protocol:
+    metadata_id: 12
+    payload: uint32 little-endian relative MCU read-start microseconds + uint16 sequence/boot
+    sequence_bits: 15
+    boot_bit: 15
+    frame_order:
+    - 0C
+    - '03'
+    - '04'
+    timer_source: existing TIM5 1MHz CNT combined atomically with existing 5ms ISR
+      counter
+    tick_resolution_us: 1
+    actual_adc_sample_time_verified: false
+  guards:
+    mcu_read_interval_us: 0 < dt < 50000
+    max_sample_age_s: 0.5
+    max_future_mapping_s: 0.005
+    host_wall_step_s: 0.05
+    relative_sequence_and_boot_checked: true
+  clock_limitations:
+  - Initial one-way transport offset unknown
+  - Oscillator drift compensation not implemented; guard and bounded capture only
+  - I2C read-start is not ADC sampling instant; hardware latency/jitter unmeasured
+  identity_evidence: .connection/logs/2026-11-16-timed-candidate-identity.json
+  motor_control_changed: false
+  original_ros_nodes_changed: false
+  ekf_allowed: false
+  imu_acceleration_fused: false
+candidate_provenance:
+  canonical_facts_sha256: a4770b212179c1da64a8226a42279c3bf71ec9780112e354d33e36cbdb994525
+  purpose: isolated timed IMU validation; warm bias trial only; no EKF
+  not_active: true

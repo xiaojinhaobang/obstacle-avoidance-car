@@ -1,0 +1,189 @@
+--- original/src/originbot_base.cpp
++++ fixed/src/originbot_base.cpp
+@@ -115,7 +115,28 @@
+ 
+ OriginbotBase::~OriginbotBase()
+ {
+-    serial_.close();
++    stopping_.store(true);
++    if (timer_100ms_)
++        timer_100ms_->cancel();
++    // Never close the descriptor while the reader is using it.
++    if (read_data_thread_ && read_data_thread_->joinable())
++        read_data_thread_->join();
++
++    // Best effort only: use the existing port, never reopen during shutdown.
++    DataFrame stop_frame{};
++    stop_frame.header = 0x55;
++    stop_frame.id = FRAME_ID_MOTION;
++    stop_frame.length = 0x06;
++    stop_frame.tail = 0xbb;
++    writeFrame(stop_frame);
++    try
++    {
++        serial_.close();
++    }
++    catch (const std::exception &e)
++    {
++        RCLCPP_WARN(this->get_logger(), "Serial close failed: %s", e.what());
++    }
+ }
+ 
+ void OriginbotBase::readRawData()
+@@ -123,12 +144,14 @@
+     uint8_t rx_data = 0;
+     DataFrame frame;
+ 
+-    while (rclcpp::ok())
++    while (!stopping_.load() && rclcpp::ok())
+     {
+         try
+         {
+             // 读取一个字节数据，寻找帧头
+             auto len = serial_.read(&rx_data, 1);
++            if (stopping_.load() || !rclcpp::ok())
++                break;
+             if (len < 1)
+                 continue;
+ 
+@@ -137,6 +160,8 @@
+             {
+                 // 读取完整的数据帧
+                 serial_.read(&frame.id, 10);
++                if (stopping_.load() || !rclcpp::ok())
++                    break;
+ 
+                 // 判断帧尾是否正确
+                 if(frame.tail != 0xbb)
+@@ -164,17 +189,23 @@
+         }
+         catch (const serial::SerialException &e)
+         {
++            if (stopping_.load() || !rclcpp::ok())
++                break;
+             // 串口异常（如 USB 断开导致设备不可读）：尝试重连，避免节点崩溃
+             RCLCPP_ERROR(this->get_logger(), "Serial read SerialException: %s", e.what());
+             this->reconnectSerial();
+         }
+         catch (const serial::IOException &e)
+         {
++            if (stopping_.load() || !rclcpp::ok())
++                break;
+             RCLCPP_ERROR(this->get_logger(), "Serial read IOException: %s", e.what());
+             this->reconnectSerial();
+         }
+         catch (...)
+         {
++            if (stopping_.load() || !rclcpp::ok())
++                break;
+             RCLCPP_ERROR(this->get_logger(), "Serial read unknown exception.");
+             this->reconnectSerial();
+         }
+@@ -184,6 +215,8 @@
+ /* 串口异常后自动重连：关闭后按固定间隔重试打开，最多 30 次 */
+ void OriginbotBase::reconnectSerial()
+ {
++    if (stopping_.load() || !rclcpp::ok())
++        return;
+     RCLCPP_ERROR(this->get_logger(), "Attempting to reconnect serial port...");
+     try
+     {
+@@ -192,7 +225,7 @@
+     }
+     catch (...) {}
+ 
+-    for (int i = 0; i < 30; i++)
++    for (int i = 0; i < 30 && !stopping_.load() && rclcpp::ok(); i++)
+     {
+         try
+         {
+@@ -216,7 +249,8 @@
+             std::this_thread::sleep_for(std::chrono::seconds(1));
+         }
+     }
+-    RCLCPP_ERROR(this->get_logger(), "Give up reopening serial port after 30 attempts.");
++    if (!stopping_.load() && rclcpp::ok())
++        RCLCPP_ERROR(this->get_logger(), "Give up reopening serial port after 30 attempts.");
+ }
+ 
+ /* 带容错的串口发送：串口未打开或写入异常时不崩溃，仅记录并返回失败 */
+@@ -875,61 +909,10 @@
+     status_publisher_->publish(status_msg);
+ }
+ 
+-void sigintHandler(int sig)
+-{
+-    sig = sig;
+-    
+-    printf("OriginBot shutdown...\n");
+-
+-    serial::Serial serial;
+-    serial.setPort("/dev/ttyUSB0");                                   //选择要开启的串口号
+-    serial.setBaudrate(115200);                                     //设置波特率
+-    serial::Timeout timeOut = serial::Timeout::simpleTimeout(2000); //超时等待
+-    serial.setTimeout(timeOut);                                     
+-    serial.open();                                                  //开启串口
+-
+-    // 如果串口打开，则驱动读取数据的线程
+-    if (serial.isOpen())
+-    {
+-        // 程序退出时自动停车
+-        DataFrame cmdFrame;
+-        cmdFrame.data[0] = 0x00;
+-        cmdFrame.data[1] = 0x00;         
+-        cmdFrame.data[2] = 0x00;
+-        cmdFrame.data[3] = 0x00;
+-        cmdFrame.data[4] = 0x00; 
+-        cmdFrame.data[5] = 0x00;
+-        cmdFrame.check = (cmdFrame.data[0] + cmdFrame.data[1] + cmdFrame.data[2] + 
+-                        cmdFrame.data[3] + cmdFrame.data[4] + cmdFrame.data[5]) & 0xff;
+-
+-        // 封装速度命令的数据帧
+-        cmdFrame.header = 0x55;
+-        cmdFrame.id     = 0x01;
+-        cmdFrame.length = 0x06;
+-        cmdFrame.tail   = 0xbb;
+-
+-        try
+-        {
+-            serial.write(&cmdFrame.header, sizeof(cmdFrame)); //向串口发数据
+-            printf("Execute auto stop\n");
+-        }
+-        catch (serial::IOException &e)
+-        {
+-            printf("Unable to send data through serial port\n"); //如果发送数据失败,打印错误信息
+-        }           
+-    }
+-
+-    // 关闭ROS2接口，清除资源
+-    rclcpp::shutdown();
+-}
+-
+ int main(int argc, char *argv[])
+ {
+     // 初始化ROS节点
+     rclcpp::init(argc, argv);
+-
+-    // 创建信号处理函数
+-    signal(SIGINT, sigintHandler);
+ 
+     // 创建机器人底盘类，通过spin不断查询订阅话题
+     rclcpp::spin(std::make_shared<OriginbotBase>("originbot_base"));
+--- original/include/originbot_base/originbot_base.h
++++ fixed/include/originbot_base/originbot_base.h
+@@ -21,6 +21,7 @@
+ #include <string>
+ #include <cmath>
+ #include <thread>
++#include <atomic>
+ #include <algorithm>
+ #include <csignal>
+ #include <stdlib.h>
+@@ -160,6 +161,7 @@
+     float correct_factor_vth_ = 1.0;    
+     
+     std::shared_ptr<std::thread> read_data_thread_;
++    std::atomic<bool> stopping_{false};
+     DataImu imu_data_;
+     RobotStatus robot_status_;
+ 

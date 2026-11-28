@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh synchronized UTC floor every five minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+Unit=robot-clock-save.service
+
+[Install]
+WantedBy=timers.target

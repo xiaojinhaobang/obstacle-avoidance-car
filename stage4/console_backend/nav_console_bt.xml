@@ -1,0 +1,25 @@
+<!--
+  Navigate-to-pose tree for the console.
+
+  Standard 1 Hz replanning pipeline (Smac Hybrid paths are already smooth; no
+  separate smoothing action, which caused per-second FollowPath preemption).
+  Temporary obstructions keep the goal alive: planning failures wait 1 s and
+  retry (3x); a FollowPath failure waits 2 s and retries the pipeline (10x).
+  No spin/backup; nav_manager.py adds the bounded reverse recovery.
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <RecoveryNode number_of_retries="10" name="NavigateRecovery">
+      <PipelineSequence name="NavigateWithReplanning">
+        <RateController hz="2.0">
+          <RecoveryNode number_of_retries="3" name="ComputePathToPose">
+            <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+            <Wait wait_duration="0.5"/>
+          </RecoveryNode>
+        </RateController>
+        <FollowPath path="{path}" controller_id="FollowPath"/>
+      </PipelineSequence>
+      <Wait wait_duration="1.0"/>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

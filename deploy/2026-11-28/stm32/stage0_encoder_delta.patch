@@ -1,0 +1,98 @@
+--- icm40607_diff/User/CONTROL/control.c
++++ stage0_encoder_delta/User/CONTROL/control.c
+@@ -38,6 +38,7 @@
+ 		TIM_ClearITPendingBit(TIMING_TIM, TIM_IT_Update);
+         Telemetry_TickISR();
+ 		Get_Velocity_From_Encoder();
++        Telemetry_EncoderISR(OriginalEncoder.A, -OriginalEncoder.B);
+ 		Get_KeyVal();
+ 
+ 		if(delay_flag)
+@@ -49,7 +50,6 @@
+ 		// 每50ms(10次*5ms)发送一次编码器数据、更新电压
+ 		if(++Ros_count == 10)
+ 		{
+-			data_transition();
+ 			USART2_QueueWheel();
+ 			Voltage = Get_Voltage();
+ 			Ros_count = 0;
+--- icm40607_diff/User/HARDWARE/usartx/usartx.c
++++ stage0_encoder_delta/User/HARDWARE/usartx/usartx.c
+@@ -193,7 +193,9 @@
+  */
+ static volatile u32 telemetry_ticks;
+ static volatile u8 wheel_ready;
+-static volatile u8 wheel_snapshot[11];
++static volatile signed long delta_left, delta_right;
++static volatile u16 delta_ticks;
++static u8 encoder_sequence, encoder_first;
+ static u32 imu_last_sample, imu_last_retry, imu_last_diag, imu_last_valid;
+ static u8 icm_status, icm_who, icm_failures;
+ #define ICM_ADDR 0x68u
+@@ -328,16 +330,19 @@
+     frame[9]=sum; frame[10]=0xbb; telemetry_write(frame,11);
+ }
+ void Telemetry_TickISR(void) { ++telemetry_ticks; }
+-void USART2_QueueWheel(void)
+-{
+-    u8 i;
+-    /* Latest snapshot wins if the foreground was delayed; no partial copies. */
+-    for (i=0;i<11;++i) wheel_snapshot[i]=Send_Data.buffer[i];
+-    wheel_ready=1;
+-}
++void Telemetry_EncoderISR(int left, int right)
++{
++    /* Signed 16-bit hardware delta, summed in the original 5ms control ISR. */
++    if (delta_ticks < 128u) {
++        delta_left += left; delta_right += right;
++    }
++    if (delta_ticks < 65535u) ++delta_ticks;
++}
++void USART2_QueueWheel(void) { wheel_ready=1; }
+ void Telemetry_Init(void)
+ {
+     telemetry_ticks=0; wheel_ready=0;
++    delta_left=0; delta_right=0; delta_ticks=0; encoder_sequence=0; encoder_first=1;
+     imu_last_sample=0; imu_last_retry=0; imu_last_diag=0;
+     icm_configure();
+ }
+@@ -345,13 +350,27 @@
+ {
+     u8 frame[11],have=0,i,status,raw[12],accel[6],gyro_raw[6],diag[6];
+     u32 mask,now;
++    signed long left=0,right=0;
++    u16 ticks=0;
+     mask=__get_PRIMASK(); __disable_irq();
+     if (wheel_ready) {
+-        for (i=0;i<11;++i) frame[i]=wheel_snapshot[i];
++        left=delta_left; right=delta_right; ticks=delta_ticks;
++        delta_left=0; delta_right=0; delta_ticks=0;
+         wheel_ready=0; have=1;
+     }
+     __set_PRIMASK(mask);
+-    if (have) telemetry_write(frame,11);
++    if (have) {
++        frame[0]=(u8)left; frame[1]=(u8)((u16)left>>8);
++        frame[2]=(u8)right; frame[3]=(u8)((u16)right>>8);
++        frame[4]=encoder_sequence++;
++        frame[5]=(u8)ticks | (encoder_first ? 0x80u : 0u);
++        if (ticks==0u || ticks>127u || left < -32768L || left>32767L ||
++            right < -32768L || right>32767L) {
++            frame[0]=1; /* overflow: receiver must stop odometry until restarted */
++            telemetry_frame(0x0b,frame);
++        } else telemetry_frame(0x0a,frame);
++        encoder_first=0;
++    }
+     now=telemetry_ticks;
+     if (icm_status!=1 && (u32)(now-imu_last_retry)>=200u) {
+         imu_last_retry=now; icm_configure();
+--- icm40607_diff/User/HARDWARE/usartx/usartx.h
++++ stage0_encoder_delta/User/HARDWARE/usartx/usartx.h
+@@ -60,6 +60,7 @@
+ void Telemetry_Init(void);
+ void Telemetry_Poll(void);
+ void Telemetry_TickISR(void);
++void Telemetry_EncoderISR(int left, int right);
+ void USART2_QueueWheel(void);
+ 
+ #endif

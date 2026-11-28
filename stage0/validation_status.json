@@ -1,0 +1,542 @@
+{
+  "status": "BODY_YAW_AND_FIXED_MODEL_CANDIDATE_PASS_ODOM_CALIBRATION_PENDING",
+  "mcu_compile": "0 errors, 69 warnings",
+  "mcu_logic_tests": 5,
+  "python_protocol_se2_urdf_tests": 13,
+  "ros_pty": "PASS: normal stream, sequence gap, MCU reboot, runtime timing anomaly",
+  "changes": [
+    "User/CONTROL/control.c",
+    "User/HARDWARE/usartx/usartx.c",
+    "User/HARDWARE/usartx/usartx.h"
+  ],
+  "hex_sha256": "fc90210310286572a9bcbb7e9f23eda19bf87a89d5944c3553bfaf4220140aca",
+  "flashed": true,
+  "active_ros_replaced": false,
+  "imu_extrinsics_added": false,
+  "dependencies": "robot_localization not installed; unavailable download path is an independent prior blocker",
+  "firmware_write_authorized": true,
+  "stage0_accepted": false,
+  "timing_fix": {
+    "startup_valid_intervals": 3,
+    "runtime_thresholds_unchanged": true,
+    "timestamp_semantics": "host receive time; physical acquisition timestamp accuracy unverified",
+    "initialization_motion": "excluded and reported; remain stationary until READY"
+  },
+  "evidence": [
+    ".connection/logs/2026-11-15-stage0-reader-pty.json",
+    ".connection/logs/2026-11-15-stage0-reader-normal.json",
+    ".connection/logs/2026-11-15-stage0-reader-reboot.json",
+    ".connection/logs/2026-11-15-stage0-reader-runtime-timing.json"
+  ],
+  "flash_log": "firmware_work/stage0_encoder_delta_build_logs/MiniBalance-MiniBalance-flash.log",
+  "flash_time": "2026-11-16T09:54:21+08:00",
+  "flash_verification": "Erase Done.Programming Done.Verify OK.Application running ...",
+  "hardware_capture": {
+    "flash": "PASS_VERIFY_OK",
+    "encoder_capture": "PASS_COMMUNICATION_AND_ZERO_COUNTS",
+    "phase0": "FAIL_IMU_NO_DATA",
+    "capture_seconds": 60,
+    "increments": 1192,
+    "imu_frames": 0,
+    "encoder_fault": null,
+    "timebase_ready": true,
+    "dt_min_max_s": [
+      0.03963899612426758,
+      0.0600430965423584
+    ],
+    "max_xy_m": 0.0,
+    "max_yaw_rad": 0.0,
+    "diag_payload": [
+      0,
+      0,
+      104,
+      0,
+      72,
+      104
+    ],
+    "diag_interpretation": "WHOAMI=0x00, status=0, configured I2C address=0x68, Car_Num=0; constants 0x48/0x68 are not fresh register readback",
+    "cause_confirmed": "MCU failed ICM identification; not ROS parser dropping published IMU frames",
+    "underlying_cause": "unresolved; prior cold-power recovery suggests reset/power-state issue, not yet proven",
+    "next": "Operator full power cycle, then repeat read-only IMU capture; no motion"
+  },
+  "hardware_evidence": ".connection/logs/2026-11-16-postflash-summary.json",
+  "latest_hardware_validation": {
+    "date": "2026-11-16",
+    "scope": "read-only after operator cold power cycle; no flash or motor command",
+    "identity": {
+      "who_am_i": "0x38",
+      "status": 1,
+      "car_num": 0
+    },
+    "raw_probe_s": 5,
+    "raw_imu_frames": 493,
+    "raw_encoder_frames": 100,
+    "capture_s": 65,
+    "odom_samples": 1293,
+    "imu_messages": 6364,
+    "encoder_fault": null,
+    "timebase_ready": true,
+    "odom_frequency_hz": 19.996839821957064,
+    "dt_min_max_s": [
+      0.03979015350341797,
+      0.060224056243896484
+    ],
+    "imu_validation": {
+      "verdict": "不可接入",
+      "pass": false,
+      "mode": "stationary",
+      "seconds": 60.0,
+      "metrics": {
+        "gyro_mean_deg_s": [
+          0.11469892011746859,
+          0.023696198607758116,
+          -0.027814649765377522
+        ],
+        "gyro_rms_deg_s": [
+          0.13373255288157732,
+          0.044915931608549384,
+          0.11134626614148002
+        ],
+        "gravity_m_s2": [
+          0.13329820607633072,
+          0.012507941734180251,
+          10.081291654876091
+        ],
+        "gravity_norm_m_s2": 10.08218063173954,
+        "gravity_sensor_z_cosine": 0.9999118269255513,
+        "odom_drift_m": 0.0,
+        "odom_yaw_drift_deg": 0.0
+      },
+      "errors": [
+        "GYRO_BIAS_EXCEEDS_0_02_DEG_S",
+        "IMU_TO_BASE_TF_MISSING",
+        "IMU_FULL_AXIS_AND_EXTRINSICS_UNVERIFIED",
+        "TURN_SIGN_SCALE_TEST_PENDING"
+      ],
+      "threshold_provenance": {
+        "bias_deg_s": "0.02: user acceptance",
+        "rms_deg_s": "0.5: explicit provisional screening policy, not sensor specification",
+        "gravity_tilt_deg": "5: provisional stationary screening policy",
+        "turn_scale_range": "[0.8,1.2]: provisional screening; not precision angle acceptance"
+      }
+    },
+    "phase0_pass": false,
+    "remaining": [
+      "Corrected gyro bias exceeds user 0.02 deg/s limit",
+      "Full IMU-to-base extrinsic and rotation validation missing",
+      "Ground geometry/physical encoder-resolution calibration pending"
+    ],
+    "next_plan": "Warm up 120 seconds, estimate bias from 30 seconds, validate on independent 60 seconds; do not change active compensation before confirmation",
+    "limits": "Host receipt timestamps remain unverified as acquisition times; power-cycle recovery does not establish hot-reset root cause"
+  },
+  "latest_hardware_evidence": ".connection/logs/2026-11-16-warm-bias-summary.json",
+  "bias_candidate": {
+    "status": "INDEPENDENT_STATIC_BIAS_PASS_NOT_PROMOTED",
+    "bias_rad_s": [
+      0.00876885483721585,
+      -0.01304894804848378,
+      0.0037004587260457385
+    ],
+    "bias_deg_s": [
+      0.5024183733353448,
+      -0.7476496502635925,
+      0.21202066726477814
+    ],
+    "validation_seconds": 60,
+    "residual_deg_s": [
+      0.0010074260268405004,
+      -0.0013759266344315257,
+      -0.0013133291046305243
+    ],
+    "rms_deg_s": [
+      0.04701717748533279,
+      0.03425823831905329,
+      0.1035395040027209
+    ],
+    "calibration_samples": 2952,
+    "source_facts_sha256": "49cbb9287f36c66942f4e16e8124b4fd6eae9bf935b58d7bff090eef44e9f9c4",
+    "candidate_facts_on_robot": "/root/navigation_validation/logs/2026-11-16-warm-bias-candidate-facts.yaml",
+    "evidence": ".connection/logs/2026-11-16-warm-bias-summary.json",
+    "scope": "one warmed-up stationary session; not temperature compensation or cold-start validation",
+    "applied_to_original_config": false
+  },
+  "latest_manual_yaw_validation": {
+    "status": "RECEIVE_BATCHING_PROVEN_RIGHT_TURN_NOT_CAPTURED",
+    "angle_before_fault_deg": 89.34101347806367,
+    "gyro_receive_gap_s": 0.34001149200003056,
+    "encoder_sequence_discontinuities": 0,
+    "independent_reference": "operator reports left90deg aligned to tile right angle; no instrumented precision reference",
+    "evidence": ".connection/logs/2026-11-16-manual-yaw-01-analysis.json",
+    "static_recheck_max_gap_s": 0.019986210000013216,
+    "right_turn_test_done": false,
+    "accepted_for_ekf": false,
+    "right_turn_evidence": ".connection/logs/2026-11-16-manual-yaw-02-analysis.json"
+  },
+  "timed_candidate": {
+    "status": "TIMED_HARDWARE_STATIC_PASS_MANUAL_ANGLE_PENDING",
+    "firmware_directory": "firmware_work/stage0_imu_timed",
+    "hex_sha256": "e43f11c13fa0298df4be1288b3a97ce006c716547e2c802b656e972c4719e41a",
+    "flashed": true,
+    "build": {
+      "target": "MiniBalance",
+      "errors": 0,
+      "warnings": 69,
+      "log": "firmware_work/stage0_imu_timed_build_logs/MiniBalance-MiniBalance-rebuild.log"
+    },
+    "tests": {
+      "original_protocol_tests": 13,
+      "timed_protocol_tests": 14,
+      "mcu_logic_tests": 8,
+      "ros_pty_cases": 6,
+      "evidence": ".connection/logs/2026-11-16-timed-pty.json"
+    },
+    "protocol": {
+      "metadata_id": 12,
+      "payload": "uint32 little-endian relative MCU read-start microseconds + uint16 sequence/boot",
+      "sequence_bits": 15,
+      "boot_bit": 15,
+      "frame_order": [
+        "0C",
+        "03",
+        "04"
+      ],
+      "timer_source": "existing TIM5 1MHz CNT combined atomically with existing 5ms ISR counter",
+      "tick_resolution_us": 1,
+      "actual_adc_sample_time_verified": false
+    },
+    "guards": {
+      "mcu_read_interval_us": "0 < dt < 50000",
+      "max_sample_age_s": 0.5,
+      "max_future_mapping_s": 0.005,
+      "host_wall_step_s": 0.05,
+      "relative_sequence_and_boot_checked": true
+    },
+    "clock_limitations": [
+      "Initial one-way transport offset unknown",
+      "Oscillator drift compensation not implemented; guard and bounded capture only",
+      "I2C read-start is not ADC sampling instant; hardware latency/jitter unmeasured"
+    ],
+    "identity_evidence": ".connection/logs/2026-11-16-timed-candidate-identity.json",
+    "motor_control_changed": false,
+    "original_ros_nodes_changed": false,
+    "ekf_allowed": false,
+    "imu_acceleration_fused": false,
+    "flash_authorized": true,
+    "flash_log": "firmware_work/stage0_imu_timed_build_logs/MiniBalance-MiniBalance-flash.log",
+    "hardware_probe": ".connection/logs/2026-11-16-timed-postflash-probe-summary.json",
+    "latest_hardware_probe": {
+      "seconds": 5,
+      "frame_counts": {
+        "0xa": 102,
+        "0x9": 5
+      },
+      "diagnostics": [
+        [
+          0,
+          0,
+          104,
+          0,
+          72,
+          104
+        ],
+        [
+          0,
+          0,
+          104,
+          0,
+          72,
+          104
+        ],
+        [
+          0,
+          0,
+          104,
+          0,
+          72,
+          104
+        ],
+        [
+          0,
+          0,
+          104,
+          0,
+          72,
+          104
+        ],
+        [
+          0,
+          0,
+          104,
+          0,
+          72,
+          104
+        ]
+      ],
+      "complete_timed_samples": 0,
+      "sample_dt_us_min_max": null,
+      "fault": null,
+      "sample_clock_frequency_hz": null,
+      "discarded_bytes": 10
+    },
+    "latest_hardware_validation": {
+      "observer_exit": 0,
+      "observer_fault": null,
+      "ros_messages": 5870,
+      "angle_z_deg": -0.32968055109990957,
+      "max_host_arrival_gap_s": 0.08902105800000015,
+      "max_mapped_age_s": 0.08803628799999785,
+      "reference_scope": "stationary; z-only fusion plan, no odom/TF publishing or motor commands",
+      "ros_frame_ids": [
+        "icm40607_link"
+      ],
+      "stamp_strictly_increasing": true,
+      "ros_stamp_span_s": 59.98081088066101,
+      "ros_frequency_hz": 97.84796026977823,
+      "gyro_mean_deg_s": [
+        -0.07239086488400315,
+        -0.039508906387014354,
+        -0.005517522134614164
+      ],
+      "gyro_rms_deg_s": [
+        0.11699396100412303,
+        0.2788091225417256,
+        0.11839298684324916
+      ],
+      "stamp_delta_min_max_s": [
+        0.009153604507446289,
+        0.020748138427734375
+      ],
+      "sample_age_min_max_s": [
+        0.004454612731933594,
+        0.09093284606933594
+      ],
+      "last_covariance": [
+        0.02,
+        0.0,
+        0.0,
+        0.0,
+        0.02,
+        0.0,
+        0.0,
+        0.0,
+        0.02
+      ],
+      "last_orientation_covariance": [
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "z_bias_below_0_02_deg_s": true,
+      "z_rms_below_policy_0_5_deg_s": true,
+      "static_timing_pass": true,
+      "static_z_bias_pass": true,
+      "phase0_pass": false,
+      "encoder_frames": 1300,
+      "encoder_nonzero_delta_frames": 0,
+      "encoder_sequence_discontinuities": 0,
+      "mcu_sample_delta_us_min_max": [
+        9154,
+        20748
+      ],
+      "all_imu_diag_ready": true,
+      "raw_evidence": ".connection/logs/2026-11-16-timed-static02-result.json",
+      "drift_interpretation": "Integrated gyro angle -0.330deg/60s; not an odom pose or orientation estimate; z bias meets user threshold",
+      "remaining": [
+        "Manual left/right sign and angle scale after timing repair",
+        "IMU-body TF handling",
+        "Ground encoder resolution/geometry calibration"
+      ]
+    },
+    "latest_hardware_evidence": ".connection/logs/2026-11-16-timed-static02-summary.json"
+  },
+  "latest_communication_check": {
+    "duration_s": 30.07232904300008,
+    "frame_counts": {
+      "0xc": 2939,
+      "0x3": 2939,
+      "0x4": 2939,
+      "0xa": 600,
+      "0x9": 30
+    },
+    "discarded_bytes": 0,
+    "metadata_sequence_gaps": [],
+    "start_driver_errors": {
+      "unavailable_errno": 25
+    },
+    "end_driver_errors": {
+      "unavailable_errno": 25
+    },
+    "termios": {
+      "IXON": false,
+      "IXOFF": false,
+      "ISTRIP": false,
+      "CRTSCTS": false,
+      "baudrate": 115200,
+      "ispeed_constant": 4098,
+      "ospeed_constant": 4098
+    },
+    "foreign_serial_owners": [],
+    "group_order_violations": [],
+    "current_window_pass": true,
+    "root_cause_fixed": false,
+    "root_cause": "unresolved intermittent missing-byte and no-data intervals",
+    "evidence": ".connection/logs/2026-11-16-communication-check02-static30.json"
+  },
+  "angle_only_tests": [
+    {
+      "case": "clock_guard",
+      "pass": true,
+      "fault": "HOST_CLOCK_STEP_OVER_50MS",
+      "angle_z_deg": 5.550078622047818,
+      "serial_bytes_written": 0,
+      "real_hardware_accessed": false
+    },
+    {
+      "case": "angle_only",
+      "pass": true,
+      "fault": null,
+      "angle_z_deg": 44.70056869796289,
+      "serial_bytes_written": 0,
+      "real_hardware_accessed": false
+    },
+    {
+      "case": "angle_sequence_gap",
+      "pass": true,
+      "fault": "IMU_SEQUENCE_GAP",
+      "angle_z_deg": 0.0,
+      "serial_bytes_written": 0,
+      "real_hardware_accessed": false
+    }
+  ],
+  "last_right_turn_accepted": true,
+  "right_turn_validation": {
+    "verdict": "PASS_RIGHT_YAW_SIGN_AND_APPROXIMATE_90DEG_REFERENCE",
+    "fault": null,
+    "angle_z_deg": -89.94244764124407,
+    "operator_reference_deg": -90,
+    "difference_from_manual_reference_deg": 0.05755235875592746,
+    "reference_precision": "hand alignment to tile right angle; uncertainty not measured, not navigation heading certification",
+    "sample_count": 6403,
+    "sequence_discontinuities": 0,
+    "mcu_delta_us_min_max": [
+      9100,
+      20763
+    ],
+    "discarded_bytes": 0,
+    "negative_motion_samples_below_minus3deg_s": 550,
+    "positive_motion_samples_above3deg_s": 26,
+    "max_host_arrival_gap_s": 0.02082565299997441,
+    "max_mapped_age_s": 0.00730128500003957,
+    "angle_only": true,
+    "ros_time_validated": false,
+    "motor_commands_sent": false,
+    "phase0_pass": false,
+    "evidence": ".connection/logs/2026-11-16-angle-right02-result.json",
+    "remaining": [
+      "Clean left-turn record after fixes",
+      "System wall-clock reliability before ROS fusion",
+      "TF and ground encoder geometry/calibration",
+      "Intermittent historical transport loss root cause unresolved"
+    ]
+  },
+  "clock_repair": {
+    "status": "THIS_COLD_BOOT_RESTORE_AND_NTP_GATE_PASS",
+    "actual_service": "ntp.service / ntpd 4.2.8p15",
+    "ntpd_sync_verified": true,
+    "time_peer": "139.199.214.202",
+    "ntp_estimated_offset_ms": 27.373328,
+    "rtc_readback": "2026-11-16 18:37:00.474170+08:00",
+    "rtc_written": true,
+    "cold_boot_retention_verified": false,
+    "existing_ntp_config_changed": false,
+    "time_floor_state": "/var/lib/robot-clock/last-good-utc.json",
+    "startup_ready_unit": "robot-clock-ready.service",
+    "timed_ros_reader_gate_installed": true,
+    "all_existing_ros_launches_modified": false,
+    "time_jump_source": "startup from RTC year2000, later network ntpd correction",
+    "previous_interpretation_corrected": "timedatectl n/a did not mean ntpd absent; ntpq is actual source",
+    "evidence": ".connection/logs/2026-11-16-clock-final-validation.json",
+    "ekf_allowed": false,
+    "rtc_cold_boot_retention_verified": false,
+    "rtc_cold_boot_date": "2000-01-01",
+    "first_restore_exit_monotonic_s": 9.271602,
+    "rtc_driver_overwrite_monotonic_s": 11.974091,
+    "board_modules_exit_monotonic_s": 12.992725,
+    "restore_service_after": "hobot-modules-load.service",
+    "restore_service_before": "ntp.service",
+    "restore_enabled_target": "multi-user.target",
+    "old_sysinit_enable_removed": true,
+    "latest_ready_pass": true,
+    "cold_boot_after_order_fix_tested": false,
+    "latest_evidence": ".connection/logs/2026-11-16-clock-rtc-order-fix-console.json",
+    "latest_cold_boot_validation": {
+      "verdict": "PASS_THIS_BOOT_RESTORE_ORDER_AND_READY_GATE",
+      "boot_id": "eb31d46f-f619-4b87-80b8-ed44e5bdc12f",
+      "modules_complete_s": 12.874739,
+      "restore_start_s": 13.50394,
+      "restore_complete_s": 13.779004,
+      "ntpd_start_s": 14.250848,
+      "rtc_power_retention_pass": false,
+      "rtc_after_power_cycle": "2000-01-01",
+      "saved_utc_restore_verified": true,
+      "ntpd_ready_verified": true,
+      "ntp_estimated_offset_ms": 27.373328,
+      "ready_verified_at_uptime_s": 257.886906926,
+      "ready_timeout_retry_installed": true,
+      "retry_across_new_power_cycle_tested": false,
+      "offset_gate_ms_unchanged": 50,
+      "existing_ros_packages_changed": false,
+      "all_external_ros_launches_gated": false,
+      "scope": "our timed ROS receiver waits before creating publisher; original external launch files unchanged",
+      "motor_commands_sent": false,
+      "phase0_complete": false,
+      "evidence": [
+        ".connection/logs/2026-11-16-clock-coldboot02-check.json",
+        ".connection/logs/2026-11-16-clock-coldboot02-convergence.json",
+        ".connection/logs/2026-11-16-clock-coldboot02-final.json"
+      ]
+    }
+  },
+  "body_yaw_tf_candidate": {
+    "status": "CANDIDATE_ISOLATED_AND_10S_STATIC_PASS_NOT_PERSISTENTLY_ENABLED",
+    "input_topic": "/imu/data_raw",
+    "output_topic": "/imu/data",
+    "message_type": "sensor_msgs/msg/Imu",
+    "source_frame": "icm40607_link",
+    "output_frame": "base_link",
+    "available_measurement": "angular_velocity.z only",
+    "orientation_available": false,
+    "linear_acceleration_available": false,
+    "rotation_from_facts": true,
+    "model_path": "stage0/body_tf_candidate/robot_body_candidate.urdf",
+    "model_sha256": "0d3f8b40fda37e67ab94a7424a4e9ef5d09173955dc8dd3bb28d0b16018fa282",
+    "physical_imu_tf_published": false,
+    "physical_imu_translation_known": false,
+    "wheels_joint_states_synthesized": false,
+    "odom_tf_published": false,
+    "original_nodes_modified": false,
+    "services_added": false,
+    "raw_pairs_matched": 977,
+    "raw_z_and_stamp_preserved": true,
+    "frequency_hz": 97.7055791369253,
+    "z_static_mean_deg_s": 0.009177111130500775,
+    "tests": {
+      "pure_math": 5,
+      "isolated_valid": 20,
+      "isolated_invalid_rejected": 5
+    },
+    "evidence": [
+      ".connection/logs/2026-11-16-body-tf-isolated.json",
+      ".connection/logs/2026-11-16-body-tf-live-report.json",
+      ".connection/logs/2026-11-16-body-tf-cleanup.json"
+    ],
+    "source_facts_sha256": "dd0996752cb7c9a04896aa3885d4e85c49c715be75be5c5cddfa2804b6cea263",
+    "ekf_allowed": false
+  }
+}

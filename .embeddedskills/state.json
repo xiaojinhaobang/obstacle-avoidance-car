@@ -1,0 +1,45 @@
+{
+  "last_build": {
+    "provider": "keil",
+    "action": "build",
+    "project": "firmware_work/stage0_duplex_watchdog/Project/RVMDK（uv5）/MiniBalance.uvprojx",
+    "target": "MiniBalance",
+    "log_dir": "firmware_work/stage0_duplex_watchdog_build_logs",
+    "artifacts": {
+      "axf_file": "firmware_work/stage0_duplex_watchdog/Output/MiniBalance.axf",
+      "hex_file": "firmware_work/stage0_duplex_watchdog/Output/MiniBalance.hex",
+      "flash_file": "firmware_work/stage0_duplex_watchdog/Output/MiniBalance.hex",
+      "debug_file": "firmware_work/stage0_duplex_watchdog/Output/MiniBalance.axf",
+      "output_dir": "firmware_work/stage0_duplex_watchdog/Output",
+      "log_file": "firmware_work/stage0_duplex_watchdog_build_logs/MiniBalance-MiniBalance-build.log"
+    },
+    "axf_file": "firmware_work/stage0_duplex_watchdog/Output/MiniBalance.axf",
+    "hex_file": "firmware_work/stage0_duplex_watchdog/Output/MiniBalance.hex",
+    "flash_file": "firmware_work/stage0_duplex_watchdog/Output/MiniBalance.hex",
+    "debug_file": "firmware_work/stage0_duplex_watchdog/Output/MiniBalance.axf",
+    "output_dir": "firmware_work/stage0_duplex_watchdog/Output",
+    "log_file": "firmware_work/stage0_duplex_watchdog_build_logs/MiniBalance-MiniBalance-build.log",
+    "timestamp": "2026-11-17T18:41:38+08:00"
+  },
+  "last_flash": {
+    "provider": "keil",
+    "action": "flash",
+    "project": "firmware_work/stage0_duplex_watchdog/Project/RVMDK（uv5）/MiniBalance.uvprojx",
+    "target": "MiniBalance",
+    "artifacts": {
+      "axf_file": "firmware_work/stage0_duplex_watchdog/Output/MiniBalance.axf",
+      "hex_file": "firmware_work/stage0_duplex_watchdog/Output/MiniBalance.hex",
+      "flash_file": "firmware_work/stage0_duplex_watchdog/Output/MiniBalance.hex",
+      "debug_file": "firmware_work/stage0_duplex_watchdog/Output/MiniBalance.axf",
+      "output_dir": "firmware_work/stage0_duplex_watchdog/Output",
+      "log_file": "firmware_work/stage0_duplex_watchdog_build_logs/MiniBalance-MiniBalance-flash.log"
+    },
+    "axf_file": "firmware_work/stage0_duplex_watchdog/Output/MiniBalance.axf",
+    "hex_file": "firmware_work/stage0_duplex_watchdog/Output/MiniBalance.hex",
+    "flash_file": "firmware_work/stage0_duplex_watchdog/Output/MiniBalance.hex",
+    "debug_file": "firmware_work/stage0_duplex_watchdog/Output/MiniBalance.axf",
+    "output_dir": "firmware_work/stage0_duplex_watchdog/Output",
+    "log_file": "firmware_work/stage0_duplex_watchdog_build_logs/MiniBalance-MiniBalance-flash.log",
+    "timestamp": "2026-11-17T18:41:57+08:00"
+  }
+}

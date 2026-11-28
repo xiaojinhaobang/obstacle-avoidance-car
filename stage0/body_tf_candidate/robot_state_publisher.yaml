@@ -1,0 +1,75 @@
+stage0_model_publisher:
+  ros__parameters:
+    robot_description: "<?xml version='1.0' encoding='utf-8'?>\n<robot name=\"originbot\"\
+      >\n  <material name=\"chassis_blue\">\n    <color rgba=\"0.2 0.4 0.8 1.0\" />\n\
+      \  </material>\n  <material name=\"lidar_red\">\n    <color rgba=\"0.9 0.2 0.2\
+      \ 1.0\" />\n  </material>\n  <material name=\"wheel_black\">\n    <color rgba=\"\
+      0.2 0.2 0.2 1.0\" />\n  </material>\n  <material name=\"caster_gray\">\n   \
+      \ <color rgba=\"0.5 0.5 0.5 0.8\" />\n  </material>\n  <link name=\"base_footprint\"\
+      >\n    <visual>\n      <geometry>\n        <box size=\"0.001 0.001 0.001\" />\n\
+      \      </geometry>\n    </visual>\n  </link>\n  <joint name=\"base_link_to_base_footprint\"\
+      \ type=\"fixed\">\n    <parent link=\"base_link\" />\n    <child link=\"base_footprint\"\
+      \ />\n    <origin xyz=\"0 0 -0.0285\" rpy=\"0 0 0\" />\n  </joint>\n  <link\
+      \ name=\"base_link\" />\n  <joint name=\"chassis_joint\" type=\"fixed\">\n \
+      \   <parent link=\"base_link\" />\n    <child link=\"chassis_link\" />\n   \
+      \ <origin xyz=\"0 0 0\" rpy=\"0 0 0\" />\n  </joint>\n  <link name=\"chassis_link\"\
+      >\n    <visual>\n      <origin xyz=\"0 0 0\" rpy=\"0 0 0\" />\n      <geometry>\n\
+      \        <box size=\"0.23 0.145 0.057\" />\n      </geometry>\n      <material\
+      \ name=\"chassis_blue\" />\n    </visual>\n    <collision>\n      <origin xyz=\"\
+      0 0 0\" rpy=\"0 0 0\" />\n      <geometry>\n        <box size=\"0.23 0.145 0.057\"\
+      \ />\n      </geometry>\n    </collision>\n    <inertial>\n      <origin xyz=\"\
+      0 0 0\" rpy=\"0 0 0\" />\n      <mass value=\"2.0\" />\n      <inertia ixx=\"\
+      0.004039\" iyy=\"0.009354\" izz=\"0.009354\" ixy=\"0.0\" ixz=\"0.0\" iyz=\"\
+      0.0\" />\n    </inertial>\n  </link>\n  <joint name=\"left_wheel_joint\" type=\"\
+      continuous\">\n    <parent link=\"base_link\" />\n    <child link=\"left_wheel_link\"\
+      \ />\n    <origin xyz=\"0 0.0585 -0.0285\" rpy=\"-1.57079633 0 0\" />\n    <axis\
+      \ xyz=\"0 1 0\" />\n    <limit effort=\"100\" velocity=\"10\" />\n  </joint>\n\
+      \  <link name=\"left_wheel_link\">\n    <visual>\n      <origin xyz=\"0 0 0\"\
+      \ rpy=\"0 0 0\" />\n      <geometry>\n        <cylinder radius=\"0.0325\" length=\"\
+      0.015\" />\n      </geometry>\n      <material name=\"wheel_black\" />\n   \
+      \ </visual>\n    <collision>\n      <origin xyz=\"0 0 0\" rpy=\"0 0 0\" />\n\
+      \      <geometry>\n        <cylinder radius=\"0.0325\" length=\"0.015\" />\n\
+      \      </geometry>\n    </collision>\n    <inertial>\n      <origin xyz=\"0\
+      \ 0 0\" rpy=\"0 0 0\" />\n      <mass value=\"0.05\" />\n      <inertia ixx=\"\
+      4.041e-06\" iyy=\"2.64e-05\" izz=\"4.041e-06\" ixy=\"0.0\" ixz=\"0.0\" iyz=\"\
+      0.0\" />\n    </inertial>\n  </link>\n  <joint name=\"right_wheel_joint\" type=\"\
+      continuous\">\n    <parent link=\"base_link\" />\n    <child link=\"right_wheel_link\"\
+      \ />\n    <origin xyz=\"0 -0.0585 -0.0285\" rpy=\"-1.57079633 0 0\" />\n   \
+      \ <axis xyz=\"0 1 0\" />\n    <limit effort=\"100\" velocity=\"10\" />\n  </joint>\n\
+      \  <link name=\"right_wheel_link\">\n    <visual>\n      <origin xyz=\"0 0 0\"\
+      \ rpy=\"0 0 0\" />\n      <geometry>\n        <cylinder radius=\"0.0325\" length=\"\
+      0.015\" />\n      </geometry>\n      <material name=\"wheel_black\" />\n   \
+      \ </visual>\n    <collision>\n      <origin xyz=\"0 0 0\" rpy=\"0 0 0\" />\n\
+      \      <geometry>\n        <cylinder radius=\"0.0325\" length=\"0.015\" />\n\
+      \      </geometry>\n    </collision>\n    <inertial>\n      <origin xyz=\"0\
+      \ 0 0\" rpy=\"0 0 0\" />\n      <mass value=\"0.05\" />\n      <inertia ixx=\"\
+      4.041e-06\" iyy=\"2.64e-05\" izz=\"4.041e-06\" ixy=\"0.0\" ixz=\"0.0\" iyz=\"\
+      0.0\" />\n    </inertial>\n  </link>\n  <joint name=\"front_caster_joint\" type=\"\
+      fixed\">\n    <parent link=\"base_link\" />\n    <child link=\"front_caster_link\"\
+      \ />\n    <origin xyz=\"0.10 0 -0.0135\" rpy=\"0 0 0\" />\n  </joint>\n  <link\
+      \ name=\"front_caster_link\">\n    <visual>\n      <geometry>\n        <sphere\
+      \ radius=\"0.015\" />\n      </geometry>\n      <material name=\"caster_gray\"\
+      \ />\n    </visual>\n    <collision>\n      <geometry>\n        <sphere radius=\"\
+      0.015\" />\n      </geometry>\n    </collision>\n    <inertial>\n      <mass\
+      \ value=\"0.01\" />\n      <inertia ixx=\"0.000001\" iyy=\"0.000001\" izz=\"\
+      0.000001\" ixy=\"0.0\" ixz=\"0.0\" iyz=\"0.0\" />\n    </inertial>\n  </link>\n\
+      \  <joint name=\"rear_caster_joint\" type=\"fixed\">\n    <parent link=\"base_link\"\
+      \ />\n    <child link=\"rear_caster_link\" />\n    <origin xyz=\"-0.10 0 -0.0135\"\
+      \ rpy=\"0 0 0\" />\n  </joint>\n  <link name=\"rear_caster_link\">\n    <visual>\n\
+      \      <geometry>\n        <sphere radius=\"0.015\" />\n      </geometry>\n\
+      \      <material name=\"caster_gray\" />\n    </visual>\n    <collision>\n \
+      \     <geometry>\n        <sphere radius=\"0.015\" />\n      </geometry>\n \
+      \   </collision>\n    <inertial>\n      <mass value=\"0.01\" />\n      <inertia\
+      \ ixx=\"0.000001\" iyy=\"0.000001\" izz=\"0.000001\" ixy=\"0.0\" ixz=\"0.0\"\
+      \ iyz=\"0.0\" />\n    </inertial>\n  </link>\n  <joint name=\"laser_joint\"\
+      \ type=\"fixed\">\n    <parent link=\"base_link\" />\n    <child link=\"laser_link\"\
+      \ />\n    <origin xyz=\"0.035 0 0.0865\" rpy=\"0 0 0\" />\n  </joint>\n  <link\
+      \ name=\"laser_link\">\n    <visual>\n      <origin xyz=\"0 0 0\" rpy=\"0 0\
+      \ 0\" />\n      <geometry>\n        <box size=\"0.05 0.05 0.05\" />\n      </geometry>\n\
+      \      <material name=\"lidar_red\" />\n    </visual>\n    <collision>\n   \
+      \   <origin xyz=\"0 0 0\" rpy=\"0 0 0\" />\n      <geometry>\n        <box size=\"\
+      0.05 0.05 0.05\" />\n      </geometry>\n    </collision>\n    <inertial>\n \
+      \     <origin xyz=\"0 0 0\" rpy=\"0 0 0\" />\n      <mass value=\"0.15\" />\n\
+      \      <inertia ixx=\"6.25e-05\" iyy=\"6.25e-05\" izz=\"6.25e-05\" ixy=\"0.0\"\
+      \ ixz=\"0.0\" iyz=\"0.0\" />\n    </inertial>\n  </link>\n  </robot>"
+    use_sim_time: false

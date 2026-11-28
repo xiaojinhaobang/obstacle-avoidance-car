@@ -1,0 +1,45 @@
+{
+  "last_build": {
+    "provider": "keil",
+    "action": "build",
+    "project": "Project/RVMDK（uv5）/MiniBalance.uvprojx",
+    "target": "MiniBalance",
+    "log_dir": "../../stage4/results/2026-11-20-pwm-capture/build",
+    "artifacts": {
+      "axf_file": "Output/MiniBalance.axf",
+      "hex_file": "Output/MiniBalance.hex",
+      "flash_file": "Output/MiniBalance.hex",
+      "debug_file": "Output/MiniBalance.axf",
+      "output_dir": "Output",
+      "log_file": "../../stage4/results/2026-11-20-pwm-capture/build/MiniBalance-MiniBalance-build.log"
+    },
+    "axf_file": "Output/MiniBalance.axf",
+    "hex_file": "Output/MiniBalance.hex",
+    "flash_file": "Output/MiniBalance.hex",
+    "debug_file": "Output/MiniBalance.axf",
+    "output_dir": "Output",
+    "log_file": "../../stage4/results/2026-11-20-pwm-capture/build/MiniBalance-MiniBalance-build.log",
+    "timestamp": "2026-11-20T20:50:57+08:00"
+  },
+  "last_flash": {
+    "provider": "keil",
+    "action": "flash",
+    "project": "Project/RVMDK（uv5）/MiniBalance.uvprojx",
+    "target": "MiniBalance",
+    "artifacts": {
+      "axf_file": "Output/MiniBalance.axf",
+      "hex_file": "Output/MiniBalance.hex",
+      "flash_file": "Output/MiniBalance.hex",
+      "debug_file": "Output/MiniBalance.axf",
+      "output_dir": "Output",
+      "log_file": "../../stage4/results/2026-11-20-pwm-capture/build/MiniBalance-MiniBalance-flash.log"
+    },
+    "axf_file": "Output/MiniBalance.axf",
+    "hex_file": "Output/MiniBalance.hex",
+    "flash_file": "Output/MiniBalance.hex",
+    "debug_file": "Output/MiniBalance.axf",
+    "output_dir": "Output",
+    "log_file": "../../stage4/results/2026-11-20-pwm-capture/build/MiniBalance-MiniBalance-flash.log",
+    "timestamp": "2026-11-20T21:10:12+08:00"
+  }
+}

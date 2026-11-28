@@ -1,0 +1,24 @@
+--- original/User/CONTROL/show.c
++++ uart2_clean/User/CONTROL/show.c
+@@ -119,19 +119,8 @@
+ 鍑芥暟鍔熻兘锛氫笂浣嶆満绀烘尝鍣�
+ **************************************************************************/
+ void DataScope(void)
+-{   
+-	u8 i, Send_Count;
+-	float Vol;
+-	Vol = (float)Voltage/100;
+-	DataScope_Get_Channel_Data(MotorA.Target_Encoder*1000, 1);
+-	DataScope_Get_Channel_Data(MotorB.Target_Encoder*1000, 2);
+-	DataScope_Get_Channel_Data(Vol, 3);
+-	Send_Count = DataScope_Data_Generate(CHANNEL_NUMBER);
+-	for(i = 0; i < Send_Count; i++)
+-	{
+-		while((USART2->SR&0X40)==0);
+-		USART2->DR = DataScope_OutPut_Buffer[i];
+-	}
++{
++    /* USART2 is reserved for ROS wheel feedback; no scope debug stream. */
+ }
+ 
+ u16 myabs(int Input)

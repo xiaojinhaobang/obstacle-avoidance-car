@@ -1,0 +1,32 @@
+--- icm40607_raw/User/main.c
++++ icm40607_diff/User/main.c
+@@ -12,7 +12,7 @@
+ u16 Voltage = 0;
+ u8 Flag_Stop = 0;
+ u8 ROS_ON_Flag = 0;
+-u8 Car_Num = 0;
++u8 Car_Num = Diff_Car;
+ u8 Flag_Show = 1;
+ 
+ /* 小车参数 */
+@@ -63,7 +63,7 @@
+     Encoder_Init();           // 编码器初始化
+ 
+     Voltage_ADC_Init();       // 电池电压ADC初始化
+-    Car_Select_ADC_Init();    // 车型选择ADC初始化
++    /* Fixed differential chassis: PC0 ADC model selection is disabled. */
+     Telemetry_Init();         /* ICM-40607 on PB10/PB11, not MPU6050. */
+ 
+     /*
+@@ -73,9 +73,9 @@
+ 
+     /*
+      * 小车初始化选择
+-     * 通过旋转电阻选择车型
++     * 固定为差速车型，不读取PC0电位器
+      */
+-    Robot_Select();
++    Car_Num = Diff_Car; /* Hardware identity fixed by user. */
+     Car_Perimeter_Init();
+ 
+     /*

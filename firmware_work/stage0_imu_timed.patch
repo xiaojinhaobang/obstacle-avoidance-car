@@ -1,0 +1,79 @@
+--- stage0_encoder_delta/User/HARDWARE/usartx/usartx.c
++++ stage0_imu_timed/User/HARDWARE/usartx/usartx.c
+@@ -198,6 +198,8 @@
+ static u8 encoder_sequence, encoder_first;
+ static u32 imu_last_sample, imu_last_retry, imu_last_diag, imu_last_valid;
+ static u8 icm_status, icm_who, icm_failures;
++static u16 imu_sequence;
++static u8 imu_first;
+ #define ICM_ADDR 0x68u
+ #define ICM_SCL GPIO_Pin_10
+ #define ICM_SDA GPIO_Pin_11
+@@ -329,6 +331,23 @@
+     for (i=0;i<6;++i) { frame[3+i]=data[i]; sum+=data[i]; }
+     frame[9]=sum; frame[10]=0xbb; telemetry_write(frame,11);
+ }
++/* Relative read-start time from the existing 1MHz TIM5; no timer reconfiguration.
++ * Foreground only. Brief IRQ mask covers rollover snapshot, never I2C/UART.
++ * TIM5 ISR clears UIF then increments telemetry_ticks before returning.
++ */
++static u32 telemetry_read_time_us(void)
++{
++    u32 mask, ticks, counter;
++    mask=__get_PRIMASK(); __disable_irq();
++    ticks=telemetry_ticks;
++    counter=TIMING_TIM->CNT;
++    if (TIMING_TIM->SR & TIM_SR_UIF) {
++        ++ticks;
++        counter=TIMING_TIM->CNT;
++    }
++    __set_PRIMASK(mask);
++    return ticks*5000u+counter;
++}
+ void Telemetry_TickISR(void) { ++telemetry_ticks; }
+ void Telemetry_EncoderISR(int left, int right)
+ {
+@@ -342,14 +361,16 @@
+ void Telemetry_Init(void)
+ {
+     telemetry_ticks=0; wheel_ready=0;
++    imu_sequence=0; imu_first=1;
+     delta_left=0; delta_right=0; delta_ticks=0; encoder_sequence=0; encoder_first=1;
+     imu_last_sample=0; imu_last_retry=0; imu_last_diag=0;
+     icm_configure();
+ }
+ void Telemetry_Poll(void)
+ {
+-    u8 frame[11],have=0,i,status,raw[12],accel[6],gyro_raw[6],diag[6];
+-    u32 mask,now;
++    u8 frame[11],have=0,i,status,raw[12],accel[6],gyro_raw[6],diag[6],meta[6];
++    u32 mask,now,sample_time_us;
++    u16 sample_sequence;
+     signed long left=0,right=0;
+     u16 ticks=0;
+     mask=__get_PRIMASK(); __disable_irq();
+@@ -380,6 +401,7 @@
+         if (!icm_read(0x2d,&status,1)) {
+             if (++icm_failures>=3u) icm_status=2;
+         } else if (status & 0x08u) {
++            sample_time_us=telemetry_read_time_us();
+             if (icm_read(0x1f,raw,12)) {
+                 /* Discard -32768: documented invalid/no-data sentinel. */
+                 for (i=0;i<12;i+=2) if (raw[i]==0x80 && raw[i+1]==0) break;
+@@ -388,7 +410,16 @@
+                         accel[i]=raw[i+1]; accel[i+1]=raw[i];
+                         gyro_raw[i]=raw[7+i]; gyro_raw[i+1]=raw[6+i];
+                     }
++                    /* 0C = relative read-start us + 15-bit sequence, bit15 boot.
++                     * All three frames share one data group; no ISR UART writer.
++                     */
++                    sample_sequence=(imu_sequence++ & 0x7fffu) | (imu_first ? 0x8000u : 0u);
++                    meta[0]=(u8)sample_time_us; meta[1]=(u8)(sample_time_us>>8);
++                    meta[2]=(u8)(sample_time_us>>16); meta[3]=(u8)(sample_time_us>>24);
++                    meta[4]=(u8)sample_sequence; meta[5]=(u8)(sample_sequence>>8);
++                    telemetry_frame(0x0c,meta);
+                     telemetry_frame(3,accel); telemetry_frame(4,gyro_raw);
++                    imu_first=0;
+                     icm_failures=0; imu_last_valid=now;
+                     /* Vendor I2C interrupt-release workaround; WHOAMI is read-only. */
+                     if (!icm_write(0x75,0)) icm_status=2;

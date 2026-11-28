@@ -1,0 +1,7 @@
+{
+  "keil": {
+    "project": "firmware_work/stage0_duplex_watchdog/Project/RVMDK（uv5）/MiniBalance.uvprojx",
+    "target": "MiniBalance",
+    "log_dir": "firmware_work/stage0_duplex_watchdog_build_logs"
+  }
+}

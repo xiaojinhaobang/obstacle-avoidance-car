@@ -1,0 +1,13 @@
+[Unit]
+Description=Restore synchronized UTC after board RTC initialization and before ntpd
+Wants=hobot-modules-load.service
+After=local-fs.target hobot-modules-load.service
+Before=ntp.service
+RequiresMountsFor=/var/lib/robot-clock
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/lib/robot-clock/robot_clock.py restore
+
+[Install]
+WantedBy=multi-user.target

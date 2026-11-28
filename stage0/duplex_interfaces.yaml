@@ -1,0 +1,70 @@
+stage0_duplex_base_bridge:
+  ros__parameters:
+    serial_device: /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0
+    baudrate: 115200
+    left_radius_m: 0.0335
+    right_radius_m: 0.0335
+    track_m: 0.11
+    counts_per_revolution: 1456
+    gyro_range_dps: 500.0
+    accel_range_g: 2.0
+    gyro_bias_rad_s:
+    - 0.00876885483721585
+    - -0.01304894804848378
+    - 0.0047551466245191526
+    imu_angular_covariance:
+    - 0.02
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.02
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.02
+    imu_acceleration_covariance:
+    - 0.04
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.04
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.04
+    rotation:
+    - 0.0
+    - 1.0
+    - 0.0
+    - -1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    unknown_variance: 1000000.0
+    odom_topic: /odom
+    raw_imu_topic: /imu/data_raw
+    body_imu_topic: /imu/data
+    status_topic: /stage0/status
+    odom_frame: odom
+    base_frame: base_link
+    sensor_frame: icm40607_link
+    max_age_s: 0.5
+    baseline_seconds: 3.0
+    simulation_only: false
+    facts_sha256: 22965240a7a884f3a083f823910c1fc1d224e6b3881a1e318f7909e76b4d7fe2
+    bias_facts_sha256: 67abbacbf0fa14a24ae9b6cfcd8ec6da6b41d8157fec4d83c9d8e76ce38d4f3f
+    covariance_source: odom unknown dynamics 1e6 plus quantization; IMU existing conservative
+      preset, not a dynamic calibration
+    encoder_clock_uncertainty: independent relative interval clock; unknown phase
+      and initial transport offset
+    command_topic: /cmd_vel_imu_commissioning
+    enable_motion: false
+    command_timeout_s: 0.2
+    mcu_status_timeout_s: 0.3
+    wheel_limit_mps: 0.04
+    angular_limit_radps: 0.2
+    tx_period_s: 0.02
+    mcu_control_status_protocol: 0D <HHBB accepted_count, age_ms, state, reason; required
+      before enabling motion
